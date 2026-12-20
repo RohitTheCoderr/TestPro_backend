@@ -22,3 +22,25 @@ const storage = new CloudinaryStorage({
 const upload = multer({ storage });
 
 export { cloudinary, upload };
+
+export const categoryMediaUpload = multer({
+  storage: multer.memoryStorage(),
+
+  limits: {
+    fileSize: 5 * 1024 * 1024, // Maximum 5 MB
+    files: 1,
+  },
+
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.mimetype)) {
+      return cb(new Error("Only JPG, PNG and WEBP images are allowed"));
+    }
+
+    cb(null, true);
+  },
+});
+
+export const examMediaUpload = categoryMediaUpload;
+export const subjectTopicMediaUpload = categoryMediaUpload;

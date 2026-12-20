@@ -3,6 +3,10 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import router from "./routes/mainRoute.js";
 import cors from "cors";
+import dns from "node:dns";
+
+// Fix MongoDB Atlas SRV DNS resolution
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 dotenv.config();
 
