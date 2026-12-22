@@ -249,7 +249,6 @@ const rulesSchema = new Schema(
 
     autoSubmitOnTimeout: {
       type: Boolean,
-      enum: [true],
       default: true,
     },
   },

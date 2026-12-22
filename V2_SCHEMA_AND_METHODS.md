@@ -234,7 +234,8 @@ Rules:
 - `allowLanguageSwitch`
 - `navigationWithinGroup`: `free` or `sequential`
 - `showQuestionPalette`
-- `autoSubmitOnTimeout`: always enabled and fixed to `true`
+- `autoSubmitOnTimeout`: inherited default for timed tests; admin-configurable
+  and copied into each attempt snapshot
 
 Calculated virtual values:
 
@@ -378,6 +379,7 @@ Collection: `tests_v2`
 - `defaultLanguage`
 - `sections`
 - `practiceSettings`
+- `submissionSettings.autoSubmitOnTimeout`
 - `pyqDetails`
 - `media.logo`
 - `media.coverImage`
@@ -416,6 +418,18 @@ Used only for `testType = practice`:
 - `negativeMarks`
 - `showExplanationAfterAnswer`
 
+### Auto-submission policy
+
+`submissionSettings.autoSubmitOnTimeout` is an optional test-level override.
+When omitted or `null`, timed practice tests default to `false`; timed
+government tests inherit the selected ExamPattern rule (default `true`).
+Untimed tests always resolve to `false`; configuring an explicit `true` for an
+untimed test is rejected. The effective value is copied into the private
+attempt snapshot at start, so later test or pattern changes do not affect a
+running attempt.
+
+The admin test creation endpoint accepts this override. There is no general
+test-settings update endpoint; add the override when creating a draft test.
 ### PYQ details
 
 Required only for `testType = pyq`:
@@ -620,11 +634,37 @@ All attempt routes require a valid JWT.
 
 | Method | Endpoint | Controller |
 |---|---|---|
+| List submitted result summaries | `GET /api/v2/attempts/results` | `getAttemptResultsV2` |
+| Get submitted attempt result detail | `GET /api/v2/attempts/:attemptID/result` | `getResultDetailV2` |
 | Start | `POST /api/v2/tests/:testID/start` | `startTestV2` |
 | Get/resume | `GET /api/v2/attempts/:attemptID` | `getAttemptV2` |
 | Save answer | `PATCH /api/v2/attempts/:attemptID/answer` | `saveAnswerV2` |
 | Clear response | `PATCH /api/v2/attempts/:attemptID/clear-response` | `clearResponseV2` |
 | Mark/unmark review | `PATCH /api/v2/attempts/:attemptID/mark-for-review` | `markForReviewV2` |
+
+### Submitted result APIs
+
+Both result endpoints require the student's JWT and read only submitted
+`AttemptV2` documents owned by `req.userId`.
+
+`GET /api/v2/attempts/results` returns paginated summary cards. It accepts
+`page` (default `1`), `limit` (default `10`, maximum `50`), and optional
+`testType`, `examID`, and `testID` filters. Results sort by `submittedAt`
+descending, then attempt ID descending. Titles come from the saved private
+snapshot; only the title and localized title are selected from that snapshot.
+Question content, responses, and answer keys are not included.
+
+`GET /api/v2/attempts/:attemptID/result` returns the saved overall and
+section-wise result plus question-wise detail from that submitted attempt's
+immutable snapshot. Optional `language=en|hi` selects display language;
+unavailable question languages fall back to the snapshot default or a
+question-supported language. This read-only view does not change the
+attempt's saved language or result.
+
+Question-level marks use the shared attempt-question evaluator and the
+snapshot's section marking rules. The endpoint verifies that the question
+details agree with the saved result and returns a conflict if persisted data
+is inconsistent. It never fetches current Question or ExamPattern documents.
 
 ### Start behavior
 
@@ -641,6 +681,10 @@ The start method:
 9. Initializes responses for active test questions
 
 Government timing comes from the selected ExamPattern. Practice timing comes from `practiceSettings.durationSeconds`.
+The effective auto-submission policy is resolved from the test override,
+timing mode, test type, and (for government tests) the pattern rule. This policy
+controls only automatic timeout finalization; manual submission remains
+available after timeout.
 
 ### Active attempt behavior
 
@@ -649,7 +693,9 @@ Government timing comes from the selected ExamPattern. Practice timing comes fro
 - Verifies the attempt belongs to the authenticated student
 - Rejects submitted or abandoned attempts
 - Calculates server-side remaining time
-- Rejects expired overall/group timing content
+- Reconciles expired intermediate timing groups and returns submission-required
+  and answer-editability flags for expired attempts without exposing question
+  content
 - Returns only sections active for the current timing group
 - Returns section summary and active-section responses
 

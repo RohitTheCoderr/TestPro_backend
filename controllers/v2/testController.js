@@ -6,6 +6,10 @@ import Subject from "../../models/v2/Subject.js";
 import Topic from "../../models/v2/Topic.js";
 import Exam from "../../models/examModel/Exammodel.js";
 import Question from "../../models/v2/Question.js";
+import {
+  resolveAutoSubmitPolicyV2,
+  validateSubmissionSettingsV2,
+} from "../../services/v2/autoSubmitPolicyV2.js";
 // ========================================
 // COMMON HELPERS
 // ========================================
@@ -41,7 +45,12 @@ const validateFields = (body, allowedFields) => {
 // ========================================
 
 const handleError = (res, error) => {
-  if (error instanceof RequestError) {
+  if (
+    error instanceof RequestError ||
+    (Number.isInteger(error.statusCode) &&
+      error.statusCode >= 400 &&
+      error.statusCode < 500)
+  ) {
     return res.status(error.statusCode).json({
       success: false,
       message: error.message,
@@ -149,6 +158,7 @@ export const createTestV2 = async (req, res) => {
       "availableLanguages",
       "defaultLanguage",
       "practiceSettings",
+      "submissionSettings",
       "pyqDetails",
       "accessType",
       "pricePaise",
@@ -191,6 +201,10 @@ export const createTestV2 = async (req, res) => {
       ]);
     }
 
+    if (body.submissionSettings !== undefined) {
+      validateSubmissionSettingsV2(body.submissionSettings);
+    }
+
     // Common test data
     const testData = {
       title: body.title,
@@ -206,6 +220,7 @@ export const createTestV2 = async (req, res) => {
       displayOrder: body.displayOrder,
       isFeatured: body.isFeatured,
 
+      submissionSettings: body.submissionSettings,
       pyqDetails: body.pyqDetails,
 
       status: "draft",
@@ -214,6 +229,9 @@ export const createTestV2 = async (req, res) => {
       createdBy: adminID,
       updatedBy: adminID,
     };
+
+    let configuredPattern = null;
+    let configuredTiming;
 
     // ========================================
     // SUBJECT / TOPIC PRACTICE TEST
@@ -248,6 +266,10 @@ export const createTestV2 = async (req, res) => {
         body.defaultLanguage ?? testData.availableLanguages?.[0];
 
       testData.practiceSettings = practiceSettings;
+      configuredTiming = {
+        mode: practiceSettings.durationSeconds ? "overall" : "untimed",
+        durationSeconds: practiceSettings.durationSeconds,
+      };
 
       // Automatically initialize practice section
       testData.sections = [
@@ -281,6 +303,9 @@ export const createTestV2 = async (req, res) => {
       if (!pattern) {
         throw new RequestError("Exam pattern not found", 404);
       }
+
+      configuredPattern = pattern;
+      configuredTiming = pattern.timing;
 
       if (pattern.status !== "published") {
         throw new RequestError(
@@ -350,6 +375,15 @@ export const createTestV2 = async (req, res) => {
         questions: [],
       }));
     }
+
+    resolveAutoSubmitPolicyV2({
+      test: {
+        testType: body.testType,
+        submissionSettings: body.submissionSettings,
+      },
+      timing: configuredTiming,
+      pattern: configuredPattern,
+    });
 
     // Save draft test
     const test = await TestV2.create(testData);
@@ -1320,6 +1354,25 @@ export const getTestInstructionsV2 = async (req, res) => {
         throw new RequestError("Practice test configuration is missing", 409);
       }
 
+      const timing = {
+        mode: settings.durationSeconds ? "overall" : "untimed",
+        durationSeconds: settings.durationSeconds,
+      };
+      const rules = {
+        showInstructions: false,
+        allowMarkForReview: false,
+        allowClearResponse: true,
+        allowLanguageSwitch: test.availableLanguages.length > 1,
+        showQuestionPalette: false,
+        navigationWithinGroup: "free",
+        autoSubmitOnTimeout: resolveAutoSubmitPolicyV2({
+          test,
+          timing,
+          pattern: null,
+        }),
+        showExplanationAfterAnswer: settings.showExplanationAfterAnswer,
+      };
+
       return res.status(200).json({
         success: true,
         message: "Practice test configuration fetched successfully",
@@ -1332,11 +1385,7 @@ export const getTestInstructionsV2 = async (req, res) => {
 
           totalMarks: test.totalQuestions * settings.correctMarks,
 
-          timing: {
-            mode: settings.durationSeconds ? "overall" : "untimed",
-
-            durationSeconds: settings.durationSeconds,
-          },
+          timing,
 
           marking: {
             correctMarks: settings.correctMarks,
@@ -1344,20 +1393,7 @@ export const getTestInstructionsV2 = async (req, res) => {
             unattemptedMarks: 0,
           },
 
-          rules: {
-            showInstructions: false,
-            allowMarkForReview: false,
-            allowClearResponse: true,
-            allowLanguageSwitch: test.availableLanguages.length > 1,
-
-            showQuestionPalette: false,
-
-            navigationWithinGroup: "free",
-
-            autoSubmitOnTimeout: Boolean(settings.durationSeconds),
-
-            showExplanationAfterAnswer: settings.showExplanationAfterAnswer,
-          },
+          rules,
 
           instructions: [],
 
@@ -1385,6 +1421,18 @@ export const getTestInstructionsV2 = async (req, res) => {
     if (!pattern) {
       throw new RequestError("Published exam pattern not available", 409);
     }
+
+    const timing = pattern.timing.toObject
+      ? pattern.timing.toObject()
+      : pattern.timing;
+    const rules = pattern.rules.toObject
+      ? pattern.rules.toObject()
+      : { ...pattern.rules };
+    rules.autoSubmitOnTimeout = resolveAutoSubmitPolicyV2({
+      test,
+      timing,
+      pattern,
+    });
 
     const sections = test.sections.map((section) => {
       const patternSection = pattern.sections.id(section.patternSectionID);
@@ -1434,9 +1482,9 @@ export const getTestInstructionsV2 = async (req, res) => {
 
         totalDurationSeconds: pattern.totalDurationSeconds,
 
-        timing: pattern.timing,
+        timing,
 
-        rules: pattern.rules,
+        rules,
 
         instructions: pattern.instructions,
 

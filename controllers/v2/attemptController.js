@@ -6,6 +6,10 @@ import Question from "../../models/v2/Question.js";
 import ExamPattern from "../../models/v2/ExamPattern.js";
 
 import { getEligibleQuestionFilter } from "./testController.js";
+import { reconcileExpiredTimingGroups } from "../../services/v2/timingGroupTransition.js";
+import { finalizeAttemptV2 } from "../../services/v2/finalizeAttemptV2.js";
+import { resolveAutoSubmitPolicyV2 } from "../../services/v2/autoSubmitPolicyV2.js";
+import { buildAttemptResultDetailV2 } from "../../services/v2/buildAttemptResultDetailV2.js";
 
 class RequestError extends Error {
   constructor(message, statusCode = 400) {
@@ -30,6 +34,13 @@ const handleError = (res, error) => {
     return res.status(409).json({
       success: false,
       message: "An active attempt already exists",
+    });
+  }
+
+  if (error.name === "VersionError") {
+    return res.status(409).json({
+      success: false,
+      message: "Attempt changed during the request; retry",
     });
   }
 
@@ -58,6 +69,39 @@ const validateActiveAttempt = (attempt) => {
   if (remainingSeconds === 0) {
     throw new RequestError("Test or timing group has expired", 409);
   }
+};
+
+const getVersionFilter = (attempt) =>
+  attempt.__v === undefined
+    ? { __v: { $exists: false } }
+    : { __v: attempt.__v };
+
+const getActiveAttemptWriteFilter = (attempt, userId, now) => {
+  const { timingState } = attempt;
+  const filter = {
+    _id: attempt._id,
+    userId,
+    status: "in_progress",
+    ...getVersionFilter(attempt),
+    "timingState.mode": timingState.mode,
+  };
+
+  if (timingState.mode === "overall") {
+    filter["timingState.deadlineAt"] = { $gt: now };
+  }
+
+  if (timingState.mode === "grouped") {
+    filter["timingState.currentGroupKey"] = timingState.currentGroupKey;
+    filter["timingState.groups"] = {
+      $elemMatch: {
+        key: timingState.currentGroupKey,
+        status: "active",
+        deadlineAt: { $gt: now },
+      },
+    };
+  }
+
+  return filter;
 };
 
 const validateSectionAccess = (attempt, sectionID) => {
@@ -128,6 +172,65 @@ const getOwnedAttempt = async (attemptID, userId) => {
 
   return attempt;
 };
+
+const parsePaginationValue = (value, name, defaultValue, maximum) => {
+  if (value === undefined) {
+    return defaultValue;
+  }
+
+  if (
+    (typeof value !== "string" && typeof value !== "number") ||
+    !/^[1-9]\d*$/.test(String(value))
+  ) {
+    throw new RequestError(`${name} must be a positive integer`);
+  }
+
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed) || parsed > maximum) {
+    throw new RequestError(`${name} must not exceed ${maximum}`);
+  }
+
+  return parsed;
+};
+
+const getAttemptResultFilter = (req) => {
+  const filter = {
+    userId: req.userId,
+    status: "submitted",
+  };
+
+  if (req.query?.testType !== undefined) {
+    if (
+      typeof req.query.testType !== "string" ||
+      !["mock", "pyq", "sectional", "practice"].includes(req.query.testType)
+    ) {
+      throw new RequestError("Invalid testType filter");
+    }
+    filter.testType = req.query.testType;
+  }
+
+  for (const field of ["examID", "testID"]) {
+    const value = req.query?.[field];
+    if (value !== undefined) {
+      if (
+        typeof value !== "string" ||
+        !mongoose.isObjectIdOrHexString(value)
+      ) {
+        throw new RequestError(`Invalid ${field} filter`);
+      }
+      filter[field] = value;
+    }
+  }
+
+  return filter;
+};
+
+const resultSummaryProjection =
+  "_id testID examID testType status submissionReason startedAt submittedAt " +
+  "result.totalQuestions result.attempted result.correct result.wrong " +
+  "result.unattempted result.maximumMarks result.marksObtained " +
+  "result.accuracy result.percentage result.timeTakenSeconds " +
+  "+testSnapshot.title +testSnapshot.localizedTitle";
 
 const getRemainingTime = (attempt, now = new Date()) => {
   const { timingState } = attempt;
@@ -369,8 +472,6 @@ export const startTestV2 = async (req, res) => {
         navigationWithinGroup: "free",
         showQuestionPalette: false,
 
-        autoSubmitOnTimeout: Boolean(settings.durationSeconds),
-
         showExplanationAfterAnswer: settings.showExplanationAfterAnswer,
       };
     } else {
@@ -390,6 +491,12 @@ export const startTestV2 = async (req, res) => {
 
       rules.showExplanationAfterAnswer = false;
     }
+
+    rules.autoSubmitOnTimeout = resolveAutoSubmitPolicyV2({
+      test,
+      timing,
+      pattern,
+    });
 
     // ====================================
     // 5. CREATE QUESTION SNAPSHOTS
@@ -748,13 +855,161 @@ export const startTestV2 = async (req, res) => {
   }
 };
 
+export const getAttemptResultsV2 = async (req, res) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.userId)) {
+      throw new RequestError("Authentication required", 401);
+    }
+
+    const page = parsePaginationValue(
+      req.query?.page,
+      "page",
+      1,
+      Number.MAX_SAFE_INTEGER,
+    );
+    const limit = parsePaginationValue(req.query?.limit, "limit", 10, 50);
+    const skip = (page - 1) * limit;
+    if (!Number.isSafeInteger(skip)) {
+      throw new RequestError("Invalid pagination values");
+    }
+
+    const filter = getAttemptResultFilter(req);
+    const [attempts, totalResults] = await Promise.all([
+      AttemptV2.find(filter)
+        .select(resultSummaryProjection)
+        .sort({ submittedAt: -1, _id: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      AttemptV2.countDocuments(filter),
+    ]);
+
+    const results = attempts.map((attempt) => {
+      const savedResult = attempt.result || {};
+      return {
+        attemptID: attempt._id,
+        testID: attempt.testID,
+        title: attempt.testSnapshot?.title ?? null,
+        localizedTitle: attempt.testSnapshot?.localizedTitle ?? null,
+        testType: attempt.testType,
+        examID: attempt.examID ?? null,
+        status: attempt.status,
+        submissionReason: attempt.submissionReason,
+        startedAt: attempt.startedAt,
+        submittedAt: attempt.submittedAt,
+        totalQuestions: savedResult.totalQuestions ?? null,
+        attempted: savedResult.attempted ?? null,
+        correct: savedResult.correct ?? null,
+        wrong: savedResult.wrong ?? null,
+        unattempted: savedResult.unattempted ?? null,
+        maximumMarks: savedResult.maximumMarks ?? null,
+        marksObtained: savedResult.marksObtained ?? null,
+        accuracy: savedResult.accuracy ?? null,
+        percentage: savedResult.percentage ?? null,
+        timeTakenSeconds: savedResult.timeTakenSeconds ?? null,
+      };
+    });
+
+    const totalPages = Math.ceil(totalResults / limit);
+    return res.status(200).json({
+      success: true,
+      message: "Attempt results fetched successfully",
+      data: {
+        results,
+        pagination: {
+          currentPage: page,
+          limit,
+          totalResults,
+          totalPages,
+          hasNextPage: page < totalPages,
+          hasPreviousPage: page > 1,
+        },
+      },
+    });
+  } catch (error) {
+    return handleError(res, error);
+  }
+};
+
+export const getResultDetailV2 = async (req, res) => {
+  try {
+    const attempt = await getOwnedAttempt(req.params.attemptID, req.userId);
+
+    if (attempt.status !== "submitted") {
+      throw new RequestError(
+        "Result details are available only after successful submission",
+        409,
+      );
+    }
+    if (!attempt.result) {
+      throw new RequestError("Submitted attempt has no saved result", 409);
+    }
+
+    const requestedLanguage = req.query?.language;
+    const availableLanguages = attempt.testSnapshot.availableLanguages;
+    let displayLanguage;
+
+    if (requestedLanguage !== undefined) {
+      if (
+        typeof requestedLanguage !== "string" ||
+        !["en", "hi"].includes(requestedLanguage)
+      ) {
+        throw new RequestError("language must be en or hi");
+      }
+      if (!availableLanguages.includes(requestedLanguage)) {
+        throw new RequestError(
+          "Requested language is not available for this attempt",
+        );
+      }
+      displayLanguage = requestedLanguage;
+    } else {
+      displayLanguage =
+        attempt.selectedLanguage || attempt.testSnapshot.defaultLanguage;
+      if (!availableLanguages.includes(displayLanguage)) {
+        displayLanguage = availableLanguages.includes(
+          attempt.testSnapshot.defaultLanguage,
+        )
+          ? attempt.testSnapshot.defaultLanguage
+          : availableLanguages[0];
+      }
+    }
+
+    const detail = buildAttemptResultDetailV2(attempt, displayLanguage);
+    return res.status(200).json({
+      success: true,
+      message: "Attempt result details fetched successfully",
+      data: {
+        attemptID: attempt._id,
+        testID: attempt.testID,
+        title: detail.title,
+        localizedTitle: detail.localizedTitle,
+        testType: attempt.testType,
+        examID: attempt.examID ?? null,
+        status: attempt.status,
+        submissionReason: attempt.submissionReason,
+        startedAt: attempt.startedAt,
+        submittedAt: attempt.submittedAt,
+        selectedLanguage: detail.selectedLanguage,
+        result: {
+          ...detail.result,
+          submissionReason: attempt.submissionReason,
+          submittedAt: attempt.submittedAt,
+        },
+        sections: detail.sections,
+      },
+    });
+  } catch (error) {
+    return handleError(res, error);
+  }
+};
+
 export const getAttemptV2 = async (req, res) => {
   try {
     const { attemptID } = req.params;
     const userId = req.userId;
 
     // Fetch student's attempt
-    const attempt = await getOwnedAttempt(attemptID, userId);
+    let attempt = await getOwnedAttempt(attemptID, userId);
 
     // Check attempt status
     if (attempt.status !== "in_progress") {
@@ -771,6 +1026,47 @@ export const getAttemptV2 = async (req, res) => {
     }
 
     const serverTime = new Date();
+    let requiresSubmission = false;
+    const autoSubmitOnTimeout =
+      attempt.testSnapshot.rules.autoSubmitOnTimeout;
+
+    if (attempt.timingState.mode === "grouped") {
+      const reconciliation = await reconcileExpiredTimingGroups(
+        attempt,
+        userId,
+        serverTime,
+      );
+      attempt = reconciliation.attempt;
+      requiresSubmission = reconciliation.requiresSubmission;
+
+      if (attempt.status !== "in_progress") {
+        return res.status(409).json({
+          success: false,
+          message: "Attempt is no longer active",
+        });
+      }
+    }
+
+    if (requiresSubmission) {
+      return res.status(409).json({
+        success: false,
+        message: "All timing groups are complete. Submit your attempt.",
+        data: {
+          attemptID: attempt._id,
+          currentGroupKey: attempt.timingState.currentGroupKey,
+          timingState: attempt.timingState,
+          currentSectionID: attempt.currentSectionID,
+          currentQuestionID: attempt.currentQuestionID,
+          remainingSeconds: 0,
+          serverTime,
+          requiresSubmission: true,
+          timingExpired: true,
+          canEditAnswers: false,
+          autoSubmitOnTimeout,
+          rules: attempt.testSnapshot.rules,
+        },
+      });
+    }
 
     const remainingSeconds = getRemainingTime(attempt, serverTime);
 
@@ -783,9 +1079,18 @@ export const getAttemptV2 = async (req, res) => {
 
         data: {
           attemptID: attempt._id,
+          currentGroupKey: attempt.timingState.currentGroupKey,
+          timingState: attempt.timingState,
           timingMode: attempt.timingState.mode,
+          currentSectionID: attempt.currentSectionID,
+          currentQuestionID: attempt.currentQuestionID,
           remainingSeconds: 0,
           timingExpired: true,
+          requiresSubmission: true,
+          canEditAnswers: false,
+          autoSubmitOnTimeout,
+          rules: attempt.testSnapshot.rules,
+          serverTime,
         },
       });
     }
@@ -835,6 +1140,10 @@ export const getAttemptV2 = async (req, res) => {
         timingState: attempt.timingState,
 
         remainingSeconds,
+        timingExpired: false,
+        requiresSubmission: false,
+        canEditAnswers: true,
+        autoSubmitOnTimeout,
 
         startedAt: attempt.startedAt,
         serverTime,
@@ -850,6 +1159,142 @@ export const getAttemptV2 = async (req, res) => {
         responses: attempt.responses.filter((response) =>
           activeSectionIDs.has(String(response.sectionID)),
         ),
+      },
+    });
+  } catch (error) {
+    return handleError(res, error);
+  }
+};
+
+export const transitionTimingGroupV2 = async (req, res) => {
+  try {
+    const { attemptID } = req.params;
+    const userId = req.userId;
+    const attempt = await getOwnedAttempt(attemptID, userId);
+
+    if (attempt.status !== "in_progress") {
+      throw new RequestError("Attempt is no longer active", 409);
+    }
+
+    if (attempt.timingState.mode !== "grouped") {
+      throw new RequestError(
+        "Timing group transitions require grouped timing",
+        409,
+      );
+    }
+
+    const serverTime = new Date();
+    const activeGroup = attempt.timingState.groups.find(
+      (group) =>
+        group.key === attempt.timingState.currentGroupKey &&
+        group.status === "active",
+    );
+
+    if (!activeGroup) {
+      const reconciliation = await reconcileExpiredTimingGroups(
+        attempt,
+        userId,
+        serverTime,
+      );
+      if (!reconciliation.requiresSubmission) {
+        throw new RequestError("No active timing group", 409);
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "All timing groups are complete. Submit your attempt.",
+        data: {
+          attemptID: reconciliation.attempt._id,
+          currentGroupKey: reconciliation.attempt.timingState.currentGroupKey,
+          timingState: reconciliation.attempt.timingState,
+          currentSectionID: reconciliation.attempt.currentSectionID,
+          currentQuestionID: reconciliation.attempt.currentQuestionID,
+          remainingSeconds: 0,
+          serverTime,
+          requiresSubmission: true,
+          autoSubmitOnTimeout:
+            reconciliation.attempt.testSnapshot.rules.autoSubmitOnTimeout,
+          canEditAnswers: false,
+          rules: reconciliation.attempt.testSnapshot.rules,
+        },
+      });
+    }
+
+    if (
+      !(activeGroup.deadlineAt instanceof Date) ||
+      Number.isNaN(activeGroup.deadlineAt.getTime())
+    ) {
+      throw new RequestError("Invalid timing group deadline", 409);
+    }
+
+    if (serverTime < activeGroup.deadlineAt) {
+      throw new RequestError("Current timing group has not expired", 409);
+    }
+
+    const reconciliation = await reconcileExpiredTimingGroups(
+      attempt,
+      userId,
+      serverTime,
+    );
+    const updatedAttempt = reconciliation.attempt;
+
+    if (updatedAttempt.status !== "in_progress") {
+      throw new RequestError("Attempt is no longer active", 409);
+    }
+
+    const remainingSeconds = reconciliation.requiresSubmission
+      ? 0
+      : getRemainingTime(updatedAttempt, serverTime);
+
+    return res.status(200).json({
+      success: true,
+      message: reconciliation.requiresSubmission
+        ? "All timing groups are complete. Submit your attempt."
+        : "Timing group transitioned successfully",
+      data: {
+        attemptID: updatedAttempt._id,
+        currentGroupKey: updatedAttempt.timingState.currentGroupKey,
+        timingState: updatedAttempt.timingState,
+        currentSectionID: updatedAttempt.currentSectionID,
+        currentQuestionID: updatedAttempt.currentQuestionID,
+        remainingSeconds,
+        serverTime,
+        requiresSubmission: reconciliation.requiresSubmission,
+        autoSubmitOnTimeout:
+          updatedAttempt.testSnapshot.rules.autoSubmitOnTimeout,
+        canEditAnswers: !reconciliation.requiresSubmission,
+        rules: updatedAttempt.testSnapshot.rules,
+      },
+    });
+  } catch (error) {
+    return handleError(res, error);
+  }
+};
+
+export const submitTestV2 = async (req, res) => {
+  try {
+    const { attemptID } = req.params;
+    const attempt = await getOwnedAttempt(attemptID, req.userId);
+    const finalization = await finalizeAttemptV2(
+      attemptID,
+      req.userId,
+      attempt,
+    );
+    const submittedAttempt = finalization.attempt;
+
+    return res.status(200).json({
+      success: true,
+      message: finalization.alreadySubmitted
+        ? "Test was already submitted"
+        : "Test submitted successfully",
+      data: {
+        attemptID: submittedAttempt._id,
+        status: submittedAttempt.status,
+        submissionReason: submittedAttempt.submissionReason,
+        submittedAt: submittedAttempt.submittedAt,
+        result: submittedAttempt.result?.toObject
+          ? submittedAttempt.result.toObject()
+          : submittedAttempt.result,
       },
     });
   } catch (error) {
@@ -978,34 +1423,61 @@ export const saveAnswerV2 = async (req, res) => {
     // 8. SAVE SELECTED ANSWER
     // ====================================
 
+    validateActiveAttempt(attempt);
+
     const now = new Date();
+    const filter = getActiveAttemptWriteFilter(attempt, req.userId, now);
+    filter.responses = {
+      $elemMatch: {
+        sectionID: section.sectionID,
+        questionID: question.questionID,
+        isAnswerLocked: false,
+      },
+    };
 
-    response.selectedOptionKey = selectedOptionKey;
+    if (attempt.testSnapshot.rules.navigationWithinGroup !== "free") {
+      filter.currentSectionID = attempt.currentSectionID;
+      filter.currentQuestionID = attempt.currentQuestionID;
+    }
 
-    response.isVisited = true;
+    const update = {
+      $set: {
+        "responses.$.selectedOptionKey": selectedOptionKey,
+        "responses.$.isVisited": true,
+        "responses.$.answeredAt": now,
+        "responses.$.lastSavedAt": now,
+        currentSectionID: section.sectionID,
+        currentQuestionID: question.questionID,
+        lastActivityAt: now,
+      },
+      $inc: { __v: 1 },
+    };
 
-    response.answeredAt = now;
-    response.lastSavedAt = now;
-
-    // Lock answer if practice feedback is enabled
     if (
       attempt.testType === "practice" &&
       attempt.testSnapshot.rules.showExplanationAfterAnswer
     ) {
-      response.isAnswerLocked = true;
+      update.$set["responses.$.isAnswerLocked"] = true;
     }
 
-    // Update navigation state
-    attempt.currentSectionID = section.sectionID;
+    const updatedAttempt = await AttemptV2.findOneAndUpdate(
+      filter,
+      update,
+      { new: true, runValidators: true },
+    );
 
-    attempt.currentQuestionID = question.questionID;
+    if (!updatedAttempt) {
+      throw new RequestError(
+        "Attempt or question is no longer active",
+        409,
+      );
+    }
 
-    attempt.lastActivityAt = now;
-
-    // Recheck timer before saving
-    validateActiveAttempt(attempt);
-
-    await attempt.save();
+    const updatedResponse = updatedAttempt.responses.find(
+      (item) =>
+        String(item.sectionID) === String(section.sectionID) &&
+        String(item.questionID) === String(question.questionID),
+    );
 
     // ====================================
     // 9. RETURN SAFE RESPONSE
@@ -1016,13 +1488,10 @@ export const saveAnswerV2 = async (req, res) => {
       message: "Answer saved successfully",
 
       data: {
-        attemptID: attempt._id,
-
-        response,
-
-        remainingSeconds: getRemainingTime(attempt),
-
-        feedback: getPracticeFeedback(attempt, question, response),
+        attemptID: updatedAttempt._id,
+        response: updatedResponse,
+        remainingSeconds: getRemainingTime(updatedAttempt),
+        feedback: getPracticeFeedback(attempt, question, updatedResponse),
       },
     });
   } catch (error) {
@@ -1054,31 +1523,56 @@ export const clearResponseV2 = async (req, res) => {
       throw new RequestError("Locked answer cannot be cleared", 409);
     }
 
-    const now = new Date();
-
-    response.selectedOptionKey = null;
-    response.answeredAt = null;
-
-    response.isVisited = true;
-    response.lastSavedAt = now;
-
-    attempt.currentSectionID = section.sectionID;
-    attempt.currentQuestionID = question.questionID;
-
-    attempt.lastActivityAt = now;
-
     validateActiveAttempt(attempt);
 
-    await attempt.save();
+    const now = new Date();
+    const filter = getActiveAttemptWriteFilter(attempt, req.userId, now);
+    filter.responses = {
+      $elemMatch: {
+        sectionID: section.sectionID,
+        questionID: question.questionID,
+        isAnswerLocked: false,
+      },
+    };
+
+    const updatedAttempt = await AttemptV2.findOneAndUpdate(
+      filter,
+      {
+        $set: {
+          "responses.$.selectedOptionKey": null,
+          "responses.$.answeredAt": null,
+          "responses.$.isVisited": true,
+          "responses.$.lastSavedAt": now,
+          currentSectionID: section.sectionID,
+          currentQuestionID: question.questionID,
+          lastActivityAt: now,
+        },
+        $inc: { __v: 1 },
+      },
+      { new: true, runValidators: true },
+    );
+
+    if (!updatedAttempt) {
+      throw new RequestError(
+        "Attempt or question is no longer active",
+        409,
+      );
+    }
+
+    const updatedResponse = updatedAttempt.responses.find(
+      (item) =>
+        String(item.sectionID) === String(section.sectionID) &&
+        String(item.questionID) === String(question.questionID),
+    );
 
     return res.status(200).json({
       success: true,
       message: "Response cleared successfully",
 
       data: {
-        attemptID: attempt._id,
-        response,
-        remainingSeconds: getRemainingTime(attempt),
+        attemptID: updatedAttempt._id,
+        response: updatedResponse,
+        remainingSeconds: getRemainingTime(updatedAttempt),
       },
     });
   } catch (error) {
@@ -1116,21 +1610,46 @@ export const markForReviewV2 = async (req, res) => {
       throw new RequestError("This response is locked", 409);
     }
 
-    const now = new Date();
-
-    response.isMarkedForReview = isMarkedForReview;
-
-    response.isVisited = true;
-
-    response.lastSavedAt = now;
-
-    attempt.currentSectionID = section.sectionID;
-    attempt.currentQuestionID = question.questionID;
-    attempt.lastActivityAt = now;
-
     validateActiveAttempt(attempt);
 
-    await attempt.save();
+    const now = new Date();
+    const filter = getActiveAttemptWriteFilter(attempt, req.userId, now);
+    filter.responses = {
+      $elemMatch: {
+        sectionID: section.sectionID,
+        questionID: question.questionID,
+        isAnswerLocked: false,
+      },
+    };
+
+    const updatedAttempt = await AttemptV2.findOneAndUpdate(
+      filter,
+      {
+        $set: {
+          "responses.$.isMarkedForReview": isMarkedForReview,
+          "responses.$.isVisited": true,
+          "responses.$.lastSavedAt": now,
+          currentSectionID: section.sectionID,
+          currentQuestionID: question.questionID,
+          lastActivityAt: now,
+        },
+        $inc: { __v: 1 },
+      },
+      { new: true, runValidators: true },
+    );
+
+    if (!updatedAttempt) {
+      throw new RequestError(
+        "Attempt or question is no longer active",
+        409,
+      );
+    }
+
+    const updatedResponse = updatedAttempt.responses.find(
+      (item) =>
+        String(item.sectionID) === String(section.sectionID) &&
+        String(item.questionID) === String(question.questionID),
+    );
 
     return res.status(200).json({
       success: true,
@@ -1140,9 +1659,9 @@ export const markForReviewV2 = async (req, res) => {
         : "Question removed from review successfully",
 
       data: {
-        attemptID: attempt._id,
-        response,
-        remainingSeconds: getRemainingTime(attempt),
+        attemptID: updatedAttempt._id,
+        response: updatedResponse,
+        remainingSeconds: getRemainingTime(updatedAttempt),
       },
     });
   } catch (error) {
@@ -1261,6 +1780,7 @@ export const visitQuestionV2 = async (req, res) => {
       _id: attempt._id,
       userId: req.userId,
       status: "in_progress",
+      ...getVersionFilter(attempt),
 
       "timingState.mode": timing.mode,
 
@@ -1312,6 +1832,7 @@ export const visitQuestionV2 = async (req, res) => {
 
           lastActivityAt: now,
         },
+        $inc: { __v: 1 },
       },
       {
         new: true,
@@ -1404,6 +1925,7 @@ export const switchLanguageV2 = async (req, res) => {
       _id: attempt._id,
       userId: req.userId,
       status: "in_progress",
+      ...getVersionFilter(attempt),
       "timingState.mode": timing.mode,
     };
 
@@ -1438,6 +1960,7 @@ export const switchLanguageV2 = async (req, res) => {
           selectedLanguage: language,
           lastActivityAt: now,
         },
+        $inc: { __v: 1 },
       },
       {
         new: true,

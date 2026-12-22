@@ -132,6 +132,16 @@ const practiceSettingsSchema = new Schema(
   { _id: false },
 );
 
+const submissionSettingsSchema = new Schema(
+  {
+    autoSubmitOnTimeout: {
+      type: Boolean,
+      default: null,
+    },
+  },
+  { _id: false },
+);
+
 // ========================================
 // PREVIOUS YEAR PAPER METADATA
 // ========================================
@@ -286,6 +296,11 @@ const TestSchema = new Schema(
     practiceSettings: {
       type: practiceSettingsSchema,
       default: null,
+    },
+
+    submissionSettings: {
+      type: submissionSettingsSchema,
+      default: () => ({}),
     },
 
     pyqDetails: {

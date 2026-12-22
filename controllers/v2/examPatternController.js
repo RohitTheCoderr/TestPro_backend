@@ -206,9 +206,11 @@ const validatePatternConfiguration = (body) => {
 
     if (
       body.rules.autoSubmitOnTimeout !== undefined &&
-      body.rules.autoSubmitOnTimeout !== true
+      typeof body.rules.autoSubmitOnTimeout !== "boolean"
     ) {
-      throw new RequestError("Auto submission on timeout must be enabled");
+      throw new RequestError(
+        "Auto submission on timeout must be a boolean",
+      );
     }
   }
 
