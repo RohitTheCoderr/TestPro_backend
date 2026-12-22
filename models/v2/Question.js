@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import mediaSchema from "../common/mediaSchema.js";
+import { generateQuestionFingerprints } from "../../library/questionFingerprint/index.js";
 
 const { Schema } = mongoose;
 
@@ -239,7 +240,9 @@ const QuestionSchema = new Schema(
       validate: {
         validator: (examIDs) =>
           Array.isArray(examIDs) &&
-          examIDs.every((examID) => examID instanceof mongoose.Types.ObjectId) &&
+          examIDs.every(
+            (examID) => examID instanceof mongoose.Types.ObjectId,
+          ) &&
           new Set(examIDs.map((examID) => examID.toHexString())).size ===
             examIDs.length,
         message: "examIDs must contain non-null, unique ObjectIds",
@@ -285,9 +288,30 @@ const QuestionSchema = new Schema(
       validate: Number.isInteger,
       default: 2,
     },
+
+    fingerprints: {
+      en: {
+        type: String,
+        default: undefined,
+        match: /^[a-f0-9]{64}$/,
+      },
+
+      hi: {
+        type: String,
+        default: undefined,
+        match: /^[a-f0-9]{64}$/,
+      },
+    },
+
+    duplicateOf: {
+      type: Schema.Types.ObjectId,
+      ref: "Question",
+      default: null,
+    },
   },
   {
     timestamps: true,
+    optimisticConcurrency: true,
     collection: "questions_v2",
     toJSON: {
       virtuals: true,
@@ -320,7 +344,8 @@ const getPreviousYearOccurrenceKey = (occurrence) => {
   }
 
   const examDate =
-    occurrence.examDate instanceof Date && !Number.isNaN(occurrence.examDate.valueOf())
+    occurrence.examDate instanceof Date &&
+    !Number.isNaN(occurrence.examDate.valueOf())
       ? occurrence.examDate.toISOString().slice(0, 10)
       : "";
 
@@ -344,7 +369,9 @@ QuestionSchema.pre("validate", function () {
     : [];
   const languageSet = new Set(declaredLanguages);
   const questionContent =
-    this.content && typeof this.content === "object" && !Array.isArray(this.content)
+    this.content &&
+    typeof this.content === "object" &&
+    !Array.isArray(this.content)
       ? this.content
       : {};
   const hasCorrectOptionKey =
@@ -454,8 +481,10 @@ QuestionSchema.pre("validate", function () {
       );
     }
 
-    if (languageContent.explanation !== undefined &&
-        languageContent.explanation !== null) {
+    if (
+      languageContent.explanation !== undefined &&
+      languageContent.explanation !== null
+    ) {
       if (
         typeof languageContent.explanation !== "object" ||
         Array.isArray(languageContent.explanation) ||
@@ -469,10 +498,7 @@ QuestionSchema.pre("validate", function () {
       }
     }
 
-    if (
-      hasCorrectOptionKey &&
-      !optionKeys.includes(this.correctOptionKey)
-    ) {
+    if (hasCorrectOptionKey && !optionKeys.includes(this.correctOptionKey)) {
       this.invalidate(
         "correctOptionKey",
         `Correct option key is missing from ${language} options`,
@@ -596,6 +622,49 @@ QuestionSchema.index(
     },
   },
 );
+
+// ========================================
+// GENERATE QUESTION FINGERPRINTS
+// ========================================
+
+QuestionSchema.pre("validate", function () {
+  // Historical duplicate records
+  if (this.duplicateOf) {
+    if (this.status !== "archived") {
+      this.invalidate("duplicateOf", "Duplicate records must remain archived");
+    }
+
+    if (this.duplicateOf.equals(this._id)) {
+      this.invalidate(
+        "duplicateOf",
+        "A question cannot be a duplicate of itself",
+      );
+    }
+
+    this.set("fingerprints.en", undefined);
+    this.set("fingerprints.hi", undefined);
+
+    return;
+  }
+
+  // Generate fingerprints from the final document
+  const fingerprints = generateQuestionFingerprints(this);
+
+  // Replace previous fingerprint values
+  this.set("fingerprints.en", fingerprints.en);
+
+  this.set("fingerprints.hi", fingerprints.hi);
+
+  // Every declared language needs a fingerprint
+  for (const language of this.availableLanguages || []) {
+    if (!fingerprints[language]) {
+      this.invalidate(
+        `fingerprints.${language}`,
+        `Unable to generate fingerprint for ${language}`,
+      );
+    }
+  }
+});
 
 // Tests and attempts must pin this revision or store a content snapshot.
 export default mongoose.model("Question", QuestionSchema, "questions_v2");
