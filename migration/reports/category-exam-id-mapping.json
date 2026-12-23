@@ -1,0 +1,222 @@
+{
+  "phase": "M3B",
+  "planSha256": "fbac93c465b381ce1f6b4d046097ac8b571e5ea4186babf42fa933ca2ddec57f",
+  "sourceDatabase": "TestProUpdate",
+  "targetDatabase": "testpro_v2_dev",
+  "categories": [
+    {
+      "sourceID": "69942e1e1b4a6b26c8769148",
+      "sourceName": "SSC",
+      "targetID": "6b26b10e64dd5196f6d22353",
+      "action": "reuse",
+      "operationKey": "category:ssc",
+      "status": "planned"
+    },
+    {
+      "sourceID": "69942f501b4a6b26c876915d",
+      "sourceName": "INDIAN RAILWAY",
+      "targetID": "6b26b26edfc568b19be0d166",
+      "action": "reuse",
+      "operationKey": "category:railway",
+      "status": "planned"
+    },
+    {
+      "sourceID": "69b8f471fa18916f81bf9757",
+      "sourceName": "State Exams",
+      "targetID": "69b8f471fa18916f81bf9757",
+      "action": "create",
+      "operationKey": "category:state-exams",
+      "status": "planned"
+    },
+    {
+      "sourceID": "69b8f55ffa18916f81bf9769",
+      "sourceName": "Entrance Exams",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "699be2609795e02c106d3efb",
+      "sourceName": "Rohit",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "69b8f45afa18916f81bf974e",
+      "sourceName": "UPSC",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "69b8f54efa18916f81bf9760",
+      "sourceName": "Civil Services",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "69982d1d38e76b942cc54381",
+      "sourceName": "TEST IS  TEST",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "69942f761b4a6b26c8769162",
+      "sourceName": "BANKING",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6ac107daae31d3050a4c1da6",
+      "sourceName": "BPSC School Teacher TRE 4.0",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6ac1dd68c3e8ab50bb3f4d64",
+      "sourceName": "Computer Science",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6ac356e3110fd0190f227521",
+      "sourceName": "Aptitude Test",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6b23af39e2515cea05321c15",
+      "sourceName": "History",
+      "targetID": null,
+      "action": "defer",
+      "status": "deferred"
+    }
+  ],
+  "exams": [
+    {
+      "sourceID": "69942f151b4a6b26c8769158",
+      "sourceName": "CGL",
+      "targetID": "6b26c074f844180bc0c98817",
+      "targetCategoryID": "6b26b10e64dd5196f6d22353",
+      "action": "reuse",
+      "operationKey": "exam:cgl",
+      "status": "planned"
+    },
+    {
+      "sourceID": "69942ee61b4a6b26c8769152",
+      "sourceName": "CHSL",
+      "targetID": "69942ee61b4a6b26c8769152",
+      "targetCategoryID": "6b26b10e64dd5196f6d22353",
+      "action": "create",
+      "operationKey": "exam:chsl",
+      "status": "planned"
+    },
+    {
+      "sourceID": "69942e5d1b4a6b26c876914d",
+      "sourceName": "MTS ",
+      "targetID": "69942e5d1b4a6b26c876914d",
+      "targetCategoryID": "6b26b10e64dd5196f6d22353",
+      "action": "create",
+      "operationKey": "exam:mts",
+      "status": "planned"
+    },
+    {
+      "sourceID": "699d562647f47e639f1bbf2c",
+      "sourceName": "Railway Group-D",
+      "targetID": "699d562647f47e639f1bbf2c",
+      "targetCategoryID": "6b26b26edfc568b19be0d166",
+      "action": "create",
+      "operationKey": "exam:railway-group-d",
+      "status": "planned"
+    },
+    {
+      "sourceID": "6ac1093eae31d3050a4c1dbb",
+      "sourceName": "(BPSC) School Teacher TRE 4.0",
+      "targetID": "6ac1093eae31d3050a4c1dbb",
+      "targetCategoryID": "69b8f471fa18916f81bf9757",
+      "action": "create",
+      "operationKey": "exam:bpsc-tre",
+      "status": "planned"
+    },
+    {
+      "sourceID": "6ac1395b2c72cc8d4478b7b5",
+      "sourceName": "Bihar STET",
+      "targetID": "6ac1395b2c72cc8d4478b7b5",
+      "targetCategoryID": "69b8f471fa18916f81bf9757",
+      "action": "create",
+      "operationKey": "exam:bihar-stet",
+      "status": "planned"
+    },
+    {
+      "sourceID": "69b8f83efa18916f81bf9793",
+      "sourceName": "BPSC (Inter-level)",
+      "targetID": null,
+      "targetCategoryID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "69b8f960fa18916f81bf97a7",
+      "sourceName": " Bihar Police Constable (CSBC)",
+      "targetID": null,
+      "targetCategoryID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6ac1e332a62cb4e1327f6f81",
+      "sourceName": "Data Structures",
+      "targetID": null,
+      "targetCategoryID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6ac35796110fd0190f227530",
+      "sourceName": "Quantitative Aptitude",
+      "targetID": null,
+      "targetCategoryID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6ac35b73110fd0190f227688",
+      "sourceName": "Logical Reasoning",
+      "targetID": null,
+      "targetCategoryID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6ac363ff110fd0190f2281d4",
+      "sourceName": "Operating System",
+      "targetID": null,
+      "targetCategoryID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6b218861f24e4d4c91e17f4e",
+      "sourceName": "Database Management System (DBMS)",
+      "targetID": null,
+      "targetCategoryID": null,
+      "action": "defer",
+      "status": "deferred"
+    },
+    {
+      "sourceID": "6b23af97e2515cea05321c21",
+      "sourceName": "Self topic wise practice",
+      "targetID": null,
+      "targetCategoryID": null,
+      "action": "defer",
+      "status": "deferred"
+    }
+  ]
+}

@@ -1,0 +1,554 @@
+{
+  "phase": "M3B",
+  "status": "applied",
+  "mode": "apply",
+  "generatedAt": "2026-12-23T10:24:00.365Z",
+  "plan": {
+    "path": "migration/plans/category-exam-plan-empty-target.json",
+    "sha256": "292907da930761fc3a7ef3b7ad1fc9b3404ff98f6a8213ae4f10a7f7f2ee1091",
+    "generatedAt": "2026-12-23T10:22:55.399Z"
+  },
+  "sourceDatabase": "TestProUpdate",
+  "targetDatabase": "testpro_v2_dev",
+  "connectionStatuses": {
+    "source": "closed",
+    "targetReadOnly": "closed",
+    "targetWrite": "closed"
+  },
+  "connectionPermissions": {
+    "auditSource": {
+      "database": "TestProUpdate",
+      "verifiedReadOnly": true,
+      "effectivePrivilegeCount": 4
+    },
+    "auditTarget": {
+      "database": "testpro_v2_dev",
+      "verifiedReadOnly": true,
+      "effectivePrivilegeCount": 4
+    },
+    "migrationTarget": {
+      "database": "testpro_v2_dev",
+      "verifiedWriteScope": true,
+      "sourceWriteAccess": false,
+      "requiredActionsVerified": [
+        "insert",
+        "createCollection",
+        "createIndex"
+      ]
+    }
+  },
+  "sourceProtection": {
+    "mode": "reviewer_approved_source_backup_waiver",
+    "sourceBackupVerified": false,
+    "reviewerApprovedWaiver": true
+  },
+  "targetDataBackup": {
+    "required": false,
+    "status": "not_required_intentionally_reset",
+    "verified": false
+  },
+  "targetDatabaseInventory": {
+    "before": [
+      {
+        "name": "categories",
+        "documentCount": 0
+      },
+      {
+        "name": "exams",
+        "documentCount": 0
+      }
+    ],
+    "after": [
+      {
+        "name": "categories",
+        "documentCount": 3
+      },
+      {
+        "name": "exams",
+        "documentCount": 6
+      }
+    ]
+  },
+  "beforeCounts": {
+    "categories": 0,
+    "exams": 0
+  },
+  "afterCounts": {
+    "categories": 3,
+    "exams": 6
+  },
+  "expectedAfterCounts": {
+    "categories": 3,
+    "exams": 6
+  },
+  "plannedCreates": {
+    "categories": [
+      {
+        "operationKey": "category:ssc",
+        "id": "69942e1e1b4a6b26c8769148",
+        "name": "SSC"
+      },
+      {
+        "operationKey": "category:railway",
+        "id": "69942f501b4a6b26c876915d",
+        "name": "Railway"
+      },
+      {
+        "operationKey": "category:state-exams",
+        "id": "69b8f471fa18916f81bf9757",
+        "name": "State Exams"
+      }
+    ],
+    "exams": [
+      {
+        "operationKey": "exam:cgl",
+        "id": "69942f151b4a6b26c8769158",
+        "name": "SSC CGL"
+      },
+      {
+        "operationKey": "exam:chsl",
+        "id": "69942ee61b4a6b26c8769152",
+        "name": "SSC CHSL"
+      },
+      {
+        "operationKey": "exam:mts",
+        "id": "69942e5d1b4a6b26c876914d",
+        "name": "SSC MTS"
+      },
+      {
+        "operationKey": "exam:railway-group-d",
+        "id": "699d562647f47e639f1bbf2c",
+        "name": "Railway Group-D"
+      },
+      {
+        "operationKey": "exam:bpsc-tre",
+        "id": "6ac1093eae31d3050a4c1dbb",
+        "name": "(BPSC) School Teacher TRE 4.0"
+      },
+      {
+        "operationKey": "exam:bihar-stet",
+        "id": "6ac1395b2c72cc8d4478b7b5",
+        "name": "Bihar STET"
+      }
+    ]
+  },
+  "created": {
+    "categories": [
+      {
+        "operationKey": "category:ssc",
+        "id": "69942e1e1b4a6b26c8769148",
+        "name": "SSC"
+      },
+      {
+        "operationKey": "category:railway",
+        "id": "69942f501b4a6b26c876915d",
+        "name": "Railway"
+      },
+      {
+        "operationKey": "category:state-exams",
+        "id": "69b8f471fa18916f81bf9757",
+        "name": "State Exams"
+      }
+    ],
+    "exams": [
+      {
+        "operationKey": "exam:cgl",
+        "id": "69942f151b4a6b26c8769158",
+        "name": "SSC CGL"
+      },
+      {
+        "operationKey": "exam:chsl",
+        "id": "69942ee61b4a6b26c8769152",
+        "name": "SSC CHSL"
+      },
+      {
+        "operationKey": "exam:mts",
+        "id": "69942e5d1b4a6b26c876914d",
+        "name": "SSC MTS"
+      },
+      {
+        "operationKey": "exam:railway-group-d",
+        "id": "699d562647f47e639f1bbf2c",
+        "name": "Railway Group-D"
+      },
+      {
+        "operationKey": "exam:bpsc-tre",
+        "id": "6ac1093eae31d3050a4c1dbb",
+        "name": "(BPSC) School Teacher TRE 4.0"
+      },
+      {
+        "operationKey": "exam:bihar-stet",
+        "id": "6ac1395b2c72cc8d4478b7b5",
+        "name": "Bihar STET"
+      }
+    ]
+  },
+  "reused": {
+    "categories": [],
+    "exams": []
+  },
+  "deferredRecords": {
+    "categories": [
+      {
+        "sourceID": "69b8f55ffa18916f81bf9769",
+        "sourceName": "Entrance Exams"
+      },
+      {
+        "sourceID": "699be2609795e02c106d3efb",
+        "sourceName": "Rohit"
+      },
+      {
+        "sourceID": "69b8f45afa18916f81bf974e",
+        "sourceName": "UPSC"
+      },
+      {
+        "sourceID": "69b8f54efa18916f81bf9760",
+        "sourceName": "Civil Services"
+      },
+      {
+        "sourceID": "69982d1d38e76b942cc54381",
+        "sourceName": "TEST IS  TEST"
+      },
+      {
+        "sourceID": "69942f761b4a6b26c8769162",
+        "sourceName": "BANKING"
+      },
+      {
+        "sourceID": "6ac107daae31d3050a4c1da6",
+        "sourceName": "BPSC School Teacher TRE 4.0"
+      },
+      {
+        "sourceID": "6ac1dd68c3e8ab50bb3f4d64",
+        "sourceName": "Computer Science"
+      },
+      {
+        "sourceID": "6ac356e3110fd0190f227521",
+        "sourceName": "Aptitude Test"
+      },
+      {
+        "sourceID": "6b23af39e2515cea05321c15",
+        "sourceName": "History"
+      }
+    ],
+    "exams": [
+      {
+        "sourceID": "69b8f83efa18916f81bf9793",
+        "sourceName": "BPSC (Inter-level)"
+      },
+      {
+        "sourceID": "69b8f960fa18916f81bf97a7",
+        "sourceName": " Bihar Police Constable (CSBC)"
+      },
+      {
+        "sourceID": "6ac1e332a62cb4e1327f6f81",
+        "sourceName": "Data Structures"
+      },
+      {
+        "sourceID": "6ac35796110fd0190f227530",
+        "sourceName": "Quantitative Aptitude"
+      },
+      {
+        "sourceID": "6ac35b73110fd0190f227688",
+        "sourceName": "Logical Reasoning"
+      },
+      {
+        "sourceID": "6ac363ff110fd0190f2281d4",
+        "sourceName": "Operating System"
+      },
+      {
+        "sourceID": "6b218861f24e4d4c91e17f4e",
+        "sourceName": "Database Management System (DBMS)"
+      },
+      {
+        "sourceID": "6b23af97e2515cea05321c21",
+        "sourceName": "Self topic wise practice"
+      }
+    ]
+  },
+  "transaction": {
+    "status": "committed"
+  },
+  "sourceFingerprints": {
+    "before": {
+      "algorithm": "sha256:stable-json-v1",
+      "sha256": "82be42445cde97283ee103903af44941e0f00779f3cc0eb4668d9a52db49434a",
+      "categoryCount": 13,
+      "examCount": 14
+    },
+    "duringApply": {
+      "algorithm": "sha256:stable-json-v1",
+      "sha256": "82be42445cde97283ee103903af44941e0f00779f3cc0eb4668d9a52db49434a",
+      "categoryCount": 13,
+      "examCount": 14
+    }
+  },
+  "targetFingerprints": {
+    "before": {
+      "algorithm": "sha256:stable-json-v1",
+      "sha256": "7e27fd24b03feebf3e1dcf8fdecfa279f1900234b7935b9b89ab049a33b32c29",
+      "categoryCount": 0,
+      "examCount": 0
+    },
+    "after": {
+      "algorithm": "sha256:stable-json-v1",
+      "sha256": "24376ecce62575f0386fdf12dface67b90033491085ac6d140131784216da42c",
+      "categoryCount": 3,
+      "examCount": 6
+    }
+  },
+  "idMappings": {
+    "categories": [
+      {
+        "sourceID": "69942e1e1b4a6b26c8769148",
+        "sourceName": "SSC",
+        "targetID": "69942e1e1b4a6b26c8769148",
+        "action": "create",
+        "operationKey": "category:ssc",
+        "status": "created_or_reused"
+      },
+      {
+        "sourceID": "69942f501b4a6b26c876915d",
+        "sourceName": "INDIAN RAILWAY",
+        "targetID": "69942f501b4a6b26c876915d",
+        "action": "create",
+        "operationKey": "category:railway",
+        "status": "created_or_reused"
+      },
+      {
+        "sourceID": "69b8f471fa18916f81bf9757",
+        "sourceName": "State Exams",
+        "targetID": "69b8f471fa18916f81bf9757",
+        "action": "create",
+        "operationKey": "category:state-exams",
+        "status": "created_or_reused"
+      },
+      {
+        "sourceID": "69b8f55ffa18916f81bf9769",
+        "sourceName": "Entrance Exams",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "699be2609795e02c106d3efb",
+        "sourceName": "Rohit",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "69b8f45afa18916f81bf974e",
+        "sourceName": "UPSC",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "69b8f54efa18916f81bf9760",
+        "sourceName": "Civil Services",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "69982d1d38e76b942cc54381",
+        "sourceName": "TEST IS  TEST",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "69942f761b4a6b26c8769162",
+        "sourceName": "BANKING",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6ac107daae31d3050a4c1da6",
+        "sourceName": "BPSC School Teacher TRE 4.0",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6ac1dd68c3e8ab50bb3f4d64",
+        "sourceName": "Computer Science",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6ac356e3110fd0190f227521",
+        "sourceName": "Aptitude Test",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6b23af39e2515cea05321c15",
+        "sourceName": "History",
+        "targetID": null,
+        "action": "defer",
+        "status": "deferred"
+      }
+    ],
+    "exams": [
+      {
+        "sourceID": "69942f151b4a6b26c8769158",
+        "sourceName": "CGL",
+        "targetID": "69942f151b4a6b26c8769158",
+        "targetCategoryID": "69942e1e1b4a6b26c8769148",
+        "action": "create",
+        "operationKey": "exam:cgl",
+        "status": "created_or_reused"
+      },
+      {
+        "sourceID": "69942ee61b4a6b26c8769152",
+        "sourceName": "CHSL",
+        "targetID": "69942ee61b4a6b26c8769152",
+        "targetCategoryID": "69942e1e1b4a6b26c8769148",
+        "action": "create",
+        "operationKey": "exam:chsl",
+        "status": "created_or_reused"
+      },
+      {
+        "sourceID": "69942e5d1b4a6b26c876914d",
+        "sourceName": "MTS ",
+        "targetID": "69942e5d1b4a6b26c876914d",
+        "targetCategoryID": "69942e1e1b4a6b26c8769148",
+        "action": "create",
+        "operationKey": "exam:mts",
+        "status": "created_or_reused"
+      },
+      {
+        "sourceID": "699d562647f47e639f1bbf2c",
+        "sourceName": "Railway Group-D",
+        "targetID": "699d562647f47e639f1bbf2c",
+        "targetCategoryID": "69942f501b4a6b26c876915d",
+        "action": "create",
+        "operationKey": "exam:railway-group-d",
+        "status": "created_or_reused"
+      },
+      {
+        "sourceID": "6ac1093eae31d3050a4c1dbb",
+        "sourceName": "(BPSC) School Teacher TRE 4.0",
+        "targetID": "6ac1093eae31d3050a4c1dbb",
+        "targetCategoryID": "69b8f471fa18916f81bf9757",
+        "action": "create",
+        "operationKey": "exam:bpsc-tre",
+        "status": "created_or_reused"
+      },
+      {
+        "sourceID": "6ac1395b2c72cc8d4478b7b5",
+        "sourceName": "Bihar STET",
+        "targetID": "6ac1395b2c72cc8d4478b7b5",
+        "targetCategoryID": "69b8f471fa18916f81bf9757",
+        "action": "create",
+        "operationKey": "exam:bihar-stet",
+        "status": "created_or_reused"
+      },
+      {
+        "sourceID": "69b8f83efa18916f81bf9793",
+        "sourceName": "BPSC (Inter-level)",
+        "targetID": null,
+        "targetCategoryID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "69b8f960fa18916f81bf97a7",
+        "sourceName": " Bihar Police Constable (CSBC)",
+        "targetID": null,
+        "targetCategoryID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6ac1e332a62cb4e1327f6f81",
+        "sourceName": "Data Structures",
+        "targetID": null,
+        "targetCategoryID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6ac35796110fd0190f227530",
+        "sourceName": "Quantitative Aptitude",
+        "targetID": null,
+        "targetCategoryID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6ac35b73110fd0190f227688",
+        "sourceName": "Logical Reasoning",
+        "targetID": null,
+        "targetCategoryID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6ac363ff110fd0190f2281d4",
+        "sourceName": "Operating System",
+        "targetID": null,
+        "targetCategoryID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6b218861f24e4d4c91e17f4e",
+        "sourceName": "Database Management System (DBMS)",
+        "targetID": null,
+        "targetCategoryID": null,
+        "action": "defer",
+        "status": "deferred"
+      },
+      {
+        "sourceID": "6b23af97e2515cea05321c21",
+        "sourceName": "Self topic wise practice",
+        "targetID": null,
+        "targetCategoryID": null,
+        "action": "defer",
+        "status": "deferred"
+      }
+    ]
+  },
+  "errors": [],
+  "conflicts": [],
+  "verification": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "target_category_count",
+        "passed": true
+      },
+      {
+        "name": "target_exam_count",
+        "passed": true
+      },
+      {
+        "name": "planned_identities_and_slug_collisions",
+        "passed": true
+      },
+      {
+        "name": "all_exam_parent_references",
+        "passed": true
+      },
+      {
+        "name": "all_expected_records_match_plan",
+        "passed": true
+      }
+    ],
+    "conflicts": []
+  },
+  "approval": {
+    "approvedBy": "explicit-user-authorization",
+    "approvedAt": "2026-12-23T10:23:52.445Z",
+    "sourceProtectionMode": "reviewer_approved_source_backup_waiver",
+    "targetDataBackupStatus": "not_required_intentionally_reset",
+    "targetDataBackupVerified": false,
+    "targetResetVerified": true,
+    "targetWritesQuiesced": true
+  }
+}

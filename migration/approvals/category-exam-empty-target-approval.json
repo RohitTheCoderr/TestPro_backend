@@ -1,0 +1,49 @@
+{
+  "manifestVersion": 2,
+  "approved": true,
+  "planSha256": "292907da930761fc3a7ef3b7ad1fc9b3404ff98f6a8213ae4f10a7f7f2ee1091",
+  "sourceDatabase": "TestProUpdate",
+  "targetDatabase": "testpro_v2_dev",
+  "approvedBy": "explicit-user-authorization",
+  "approvedAt": "2026-12-23T10:23:52.445Z",
+  "approvedOperationKeys": [
+    "category:ssc",
+    "category:railway",
+    "category:state-exams",
+    "exam:cgl",
+    "exam:chsl",
+    "exam:mts",
+    "exam:railway-group-d",
+    "exam:bpsc-tre",
+    "exam:bihar-stet"
+  ],
+  "sourceProtection": {
+    "mode": "reviewer_approved_waiver",
+    "sourceBackup": {
+      "verified": false,
+      "reference": null,
+      "verifiedAt": null
+    },
+    "reviewerApprovedWaiver": {
+      "approved": true,
+      "approvedBy": "explicit-user-authorization",
+      "approvedAt": "2026-12-23T10:23:52.445Z",
+      "reason": "Explicit user authorization to proceed without a backup; source remains strictly read-only and target was intentionally reset."
+    }
+  },
+  "targetResetVerification": {
+    "intentionalReset": true,
+    "verifiedEmpty": true,
+    "verifiedAt": "2026-12-23T10:23:52.445Z",
+    "verifiedBy": "explicit-user-authorization",
+    "targetFingerprintSha256": "7e27fd24b03feebf3e1dcf8fdecfa279f1900234b7935b9b89ab049a33b32c29",
+    "emptyRecordCounts": {
+      "categories": 0,
+      "exams": 0,
+      "total": 0
+    },
+    "dataBackupRequired": false,
+    "dataBackupStatus": "not_required_intentionally_reset"
+  },
+  "targetWritesQuiesced": true
+}

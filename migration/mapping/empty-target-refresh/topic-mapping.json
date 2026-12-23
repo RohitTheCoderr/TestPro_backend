@@ -1,0 +1,732 @@
+{
+  "generatedFrom": [
+    "migration/reports/legacy-audit.json",
+    "migration/reports/proposed-mapping.json"
+  ],
+  "generatedAt": "2026-12-23T10:22:49.014Z",
+  "sourceDatabase": "TestProUpdate",
+  "targetDatabase": "testpro_v2_dev",
+  "databaseConnected": true,
+  "databaseWritesPerformed": false,
+  "approved": false,
+  "slugCollisionAudit": {
+    "uniquenessScopes": {
+      "category": "global",
+      "exam": "proposed parent category",
+      "subject": "global",
+      "topic": "canonical subject",
+      "test": "conservative global proposal check"
+    },
+    "totalProposedSlugCollisions": 0,
+    "internalCollisions": [],
+    "existingTargetSlugCollisionCount": 0,
+    "existingTargetSlugCollisions": [],
+    "targetState": "empty_intentionally_reset"
+  },
+  "mappings": [
+    {
+      "mappingKey": "topic:data-structures:linked-list",
+      "canonicalSubjectName": "Data Structures",
+      "proposedTopicName": "Linked List",
+      "proposedSubjectSlug": "data-structures",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac1e51fa62cb4e1327f7083",
+          "sourceTestTitle": "DS - Linked List 1",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e51fa62cb4e1327f7084",
+          "legacyEmbeddedSubjectName": "Linked List",
+          "sourceOrder": 0,
+          "questionCount": 30
+        },
+        {
+          "sourceTestID": "6ac1e5b5a62cb4e1327f713e",
+          "sourceTestTitle": "DS - Linked List 2",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e5b5a62cb4e1327f713f",
+          "legacyEmbeddedSubjectName": "Linked List",
+          "sourceOrder": 0,
+          "questionCount": 31
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "linked-list",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:data-structures:stack",
+      "canonicalSubjectName": "Data Structures",
+      "proposedTopicName": "Stack",
+      "proposedSubjectSlug": "data-structures",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac1e638a62cb4e1327f71d9",
+          "sourceTestTitle": "DS - Stack 1",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e638a62cb4e1327f71da",
+          "legacyEmbeddedSubjectName": "Data Structures - Stack",
+          "sourceOrder": 0,
+          "questionCount": 31
+        },
+        {
+          "sourceTestID": "6ac1e6bfa62cb4e1327f7274",
+          "sourceTestTitle": "DS - Stack 2",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e6bfa62cb4e1327f7275",
+          "legacyEmbeddedSubjectName": "Data Structures - Stack",
+          "sourceOrder": 0,
+          "questionCount": 31
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "stack",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:data-structures:array",
+      "canonicalSubjectName": "Data Structures",
+      "proposedTopicName": "Array",
+      "proposedSubjectSlug": "data-structures",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac1e74da62cb4e1327f7491",
+          "sourceTestTitle": "DS - Array 1",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e74da62cb4e1327f7492",
+          "legacyEmbeddedSubjectName": "Data Structures - Array",
+          "sourceOrder": 0,
+          "questionCount": 32
+        },
+        {
+          "sourceTestID": "6ac1e7a2a62cb4e1327f752d",
+          "sourceTestTitle": "DS - Array 2",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e7a2a62cb4e1327f752e",
+          "legacyEmbeddedSubjectName": "Data Structures - Array",
+          "sourceOrder": 0,
+          "questionCount": 32
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "array",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:data-structures:queue",
+      "canonicalSubjectName": "Data Structures",
+      "proposedTopicName": "Queue",
+      "proposedSubjectSlug": "data-structures",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac1e82ea62cb4e1327f75c9",
+          "sourceTestTitle": "DS - Queue 1",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e82ea62cb4e1327f75ca",
+          "legacyEmbeddedSubjectName": "Data Structures - Queue",
+          "sourceOrder": 0,
+          "questionCount": 31
+        },
+        {
+          "sourceTestID": "6ac1e86da62cb4e1327f7664",
+          "sourceTestTitle": "DS - Queue 2",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e86da62cb4e1327f7665",
+          "legacyEmbeddedSubjectName": "Data Structures - Queue",
+          "sourceOrder": 0,
+          "questionCount": 31
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "queue",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:data-structures:tree",
+      "canonicalSubjectName": "Data Structures",
+      "proposedTopicName": "Tree",
+      "proposedSubjectSlug": "data-structures",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac1e8c8a62cb4e1327f76ff",
+          "sourceTestTitle": "DS - Tree 1",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e8c8a62cb4e1327f7700",
+          "legacyEmbeddedSubjectName": "Data Structures - Tree",
+          "sourceOrder": 0,
+          "questionCount": 31
+        },
+        {
+          "sourceTestID": "6ac1e901a62cb4e1327f779a",
+          "sourceTestTitle": "DS - Tree 2",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e901a62cb4e1327f779b",
+          "legacyEmbeddedSubjectName": "Data Structures - Tree",
+          "sourceOrder": 0,
+          "questionCount": 31
+        },
+        {
+          "sourceTestID": "6ac1e96da62cb4e1327f7835",
+          "sourceTestTitle": "DS - Tree 3",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e96da62cb4e1327f7836",
+          "legacyEmbeddedSubjectName": "Data Structures - Tree",
+          "sourceOrder": 0,
+          "questionCount": 31
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "tree",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:data-structures:graph",
+      "canonicalSubjectName": "Data Structures",
+      "proposedTopicName": "Graph",
+      "proposedSubjectSlug": "data-structures",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac1e9daa62cb4e1327f78d0",
+          "sourceTestTitle": "DS - Graph 1",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1e9daa62cb4e1327f78d1",
+          "legacyEmbeddedSubjectName": "Data Structures - Graph",
+          "sourceOrder": 0,
+          "questionCount": 31
+        },
+        {
+          "sourceTestID": "6ac1eb44a62cb4e1327f7bd0",
+          "sourceTestTitle": "DS - Graph 2",
+          "legacyExamID": "6ac1e332a62cb4e1327f6f81",
+          "legacyExamName": "Data Structures",
+          "legacyEmbeddedSubjectID": "6ac1eb44a62cb4e1327f7bd1",
+          "legacyEmbeddedSubjectName": "Data Structures - Graph",
+          "sourceOrder": 0,
+          "questionCount": 31
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "graph",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:quantitative-aptitude:percentage",
+      "canonicalSubjectName": "Quantitative Aptitude",
+      "proposedTopicName": "Percentage",
+      "proposedSubjectSlug": "quantitative-aptitude",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac359d2110fd0190f2275c0",
+          "sourceTestTitle": "Percentage Test",
+          "legacyExamID": "6ac35796110fd0190f227530",
+          "legacyExamName": "Quantitative Aptitude",
+          "legacyEmbeddedSubjectID": "6ac359d2110fd0190f2275c1",
+          "legacyEmbeddedSubjectName": "Percentage",
+          "sourceOrder": 0,
+          "questionCount": 30
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "percentage",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:reasoning:number-and-alphabet-series",
+      "canonicalSubjectName": "Reasoning",
+      "proposedTopicName": "Number and Alphabet Series",
+      "proposedSubjectSlug": "reasoning",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac35bd1110fd0190f2276e9",
+          "sourceTestTitle": "Number/Alphabet Series",
+          "legacyExamID": "6ac35b73110fd0190f227688",
+          "legacyExamName": "Logical Reasoning",
+          "legacyEmbeddedSubjectID": "6ac35bd1110fd0190f2276ea",
+          "legacyEmbeddedSubjectName": "Number/Alphabet Series",
+          "sourceOrder": 0,
+          "questionCount": 30
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "number-and-alphabet-series",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:operating-system:processes",
+      "canonicalSubjectName": "Operating System",
+      "proposedTopicName": "Processes",
+      "proposedSubjectSlug": "operating-system",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac36453110fd0190f228205",
+          "sourceTestTitle": "OS - Processes",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac36453110fd0190f228206",
+          "legacyEmbeddedSubjectName": "Operating System - Processes",
+          "sourceOrder": 0,
+          "questionCount": 31
+        },
+        {
+          "sourceTestID": "6ac364f0110fd0190f228257",
+          "sourceTestTitle": "OS - Processes test 2",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac364f0110fd0190f228258",
+          "legacyEmbeddedSubjectName": "Operating System - Processes (Advanced Set 2)",
+          "sourceOrder": 0,
+          "questionCount": 33
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "processes",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:operating-system:scheduling",
+      "canonicalSubjectName": "Operating System",
+      "proposedTopicName": "Scheduling",
+      "proposedSubjectSlug": "operating-system",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac3657a110fd0190f2282b0",
+          "sourceTestTitle": "OS - Scheduling set 1",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac3657a110fd0190f2282b1",
+          "legacyEmbeddedSubjectName": "Operating System - Scheduling",
+          "sourceOrder": 0,
+          "questionCount": 33
+        },
+        {
+          "sourceTestID": "6ac3664d110fd0190f22832a",
+          "sourceTestTitle": "OS - Scheduling set 2",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac3664d110fd0190f22832b",
+          "legacyEmbeddedSubjectName": "Operating System - Scheduling",
+          "sourceOrder": 0,
+          "questionCount": 33
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "scheduling",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:operating-system:deadlock",
+      "canonicalSubjectName": "Operating System",
+      "proposedTopicName": "Deadlock",
+      "proposedSubjectSlug": "operating-system",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac367a3110fd0190f22842e",
+          "sourceTestTitle": "OS - Deadlock set 1",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac367a3110fd0190f22842f",
+          "legacyEmbeddedSubjectName": "OS - Deadlock",
+          "sourceOrder": 0,
+          "questionCount": 31
+        },
+        {
+          "sourceTestID": "6ac3680d110fd0190f2284a6",
+          "sourceTestTitle": "OS - Deadlock set 2",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac3680d110fd0190f2284a7",
+          "legacyEmbeddedSubjectName": "OS - Deadlock",
+          "sourceOrder": 0,
+          "questionCount": 32
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "deadlock",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:operating-system:memory-management",
+      "canonicalSubjectName": "Operating System",
+      "proposedTopicName": "Memory Management",
+      "proposedSubjectSlug": "operating-system",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac36865110fd0190f2284f9",
+          "sourceTestTitle": "OS - Memory Management set 1",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac36865110fd0190f2284fa",
+          "legacyEmbeddedSubjectName": "OS - Memory Management",
+          "sourceOrder": 0,
+          "questionCount": 31
+        },
+        {
+          "sourceTestID": "6ac368b3110fd0190f228550",
+          "sourceTestTitle": "OS - Memory Management set 2",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac368b3110fd0190f228551",
+          "legacyEmbeddedSubjectName": "Operating System - Memory Management",
+          "sourceOrder": 0,
+          "questionCount": 32
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "memory-management",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:operating-system:paging",
+      "canonicalSubjectName": "Operating System",
+      "proposedTopicName": "Paging",
+      "proposedSubjectSlug": "operating-system",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac3693f110fd0190f2285a3",
+          "sourceTestTitle": "OS - Paging set 1",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac3693f110fd0190f2285a4",
+          "legacyEmbeddedSubjectName": "Operating System - Paging",
+          "sourceOrder": 0,
+          "questionCount": 31
+        },
+        {
+          "sourceTestID": "6ac36b15110fd0190f22865d",
+          "sourceTestTitle": "OS - Paging set 2",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac36b15110fd0190f22865e",
+          "legacyEmbeddedSubjectName": "Operating System - Paging",
+          "sourceOrder": 0,
+          "questionCount": 31
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "paging",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:operating-system:synchronization",
+      "canonicalSubjectName": "Operating System",
+      "proposedTopicName": "Synchronization",
+      "proposedSubjectSlug": "operating-system",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac36c9d110fd0190f228a16",
+          "sourceTestTitle": "OS- Synchronization",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac36c9d110fd0190f228a17",
+          "legacyEmbeddedSubjectName": "OS- Synchronization",
+          "sourceOrder": 0,
+          "questionCount": 30
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "synchronization",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:operating-system:segmentation",
+      "canonicalSubjectName": "Operating System",
+      "proposedTopicName": "Segmentation",
+      "proposedSubjectSlug": "operating-system",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac36ce7110fd0190f228bd0",
+          "sourceTestTitle": "OS - Segmentation set 1",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac36ce7110fd0190f228bd1",
+          "legacyEmbeddedSubjectName": "OS - Segmentation",
+          "sourceOrder": 0,
+          "questionCount": 30
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "segmentation",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:operating-system:file-system",
+      "canonicalSubjectName": "Operating System",
+      "proposedTopicName": "File System",
+      "proposedSubjectSlug": "operating-system",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac36d51110fd0190f228c21",
+          "sourceTestTitle": "OS - File System set 1",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac36d51110fd0190f228c22",
+          "legacyEmbeddedSubjectName": "OS - File System",
+          "sourceOrder": 0,
+          "questionCount": 31
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "file-system",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:operating-system:i-o",
+      "canonicalSubjectName": "Operating System",
+      "proposedTopicName": "I/O",
+      "proposedSubjectSlug": "operating-system",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6ac36d9c110fd0190f228c73",
+          "sourceTestTitle": "Operating System - I/O set 1",
+          "legacyExamID": "6ac363ff110fd0190f2281d4",
+          "legacyExamName": "Operating System",
+          "legacyEmbeddedSubjectID": "6ac36d9c110fd0190f228c74",
+          "legacyEmbeddedSubjectName": "Operating System - I/O",
+          "sourceOrder": 0,
+          "questionCount": 30
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "i-o",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:database-management-systems:introduction-to-dbms",
+      "canonicalSubjectName": "Database Management Systems",
+      "proposedTopicName": "Introduction to DBMS",
+      "proposedSubjectSlug": "database-management-systems",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6b218a08f24e4d4c91e17f7f",
+          "sourceTestTitle": "DBMS Introduction – Practice Set 2",
+          "legacyExamID": "6b218861f24e4d4c91e17f4e",
+          "legacyExamName": "Database Management System (DBMS)",
+          "legacyEmbeddedSubjectID": "6b218a08f24e4d4c91e17f80",
+          "legacyEmbeddedSubjectName": "DBMS Introduction",
+          "sourceOrder": 0,
+          "questionCount": 30
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "introduction-to-dbms",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:database-management-systems:er-model-and-er-diagram",
+      "canonicalSubjectName": "Database Management Systems",
+      "proposedTopicName": "ER Model & ER Diagram",
+      "proposedSubjectSlug": "database-management-systems",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6b2234141f5c15315eaf1834",
+          "sourceTestTitle": "ER Model & ER Diagram Practice Set-1",
+          "legacyExamID": "6b218861f24e4d4c91e17f4e",
+          "legacyExamName": "Database Management System (DBMS)",
+          "legacyEmbeddedSubjectID": "6b2234141f5c15315eaf1835",
+          "legacyEmbeddedSubjectName": "ER Model & ER Diagram",
+          "sourceOrder": 0,
+          "questionCount": 30
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "er-model-and-er-diagram",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "topic:modern-indian-history:indian-national-movement",
+      "canonicalSubjectName": "Modern Indian History",
+      "proposedTopicName": "Indian National Movement",
+      "proposedSubjectSlug": "modern-indian-history",
+      "sourceReferences": [
+        {
+          "sourceTestID": "6b23b0ace2515cea05321c55",
+          "sourceTestTitle": "Mahatma Gandhi & Indian National Movement (English)",
+          "legacyExamID": "6b23af97e2515cea05321c21",
+          "legacyExamName": "Self topic wise practice",
+          "legacyEmbeddedSubjectID": "6b23b0ace2515cea05321c56",
+          "legacyEmbeddedSubjectName": "Modern Indian History",
+          "sourceOrder": 0,
+          "questionCount": 56
+        }
+      ],
+      "proposedTargetID": null,
+      "proposedCanonicalSlug": "indian-national-movement",
+      "action": "create",
+      "mappingReason": "Canonical topic proposed from the supplied Phase M2 taxonomy and source embedded-subject labels; question-level assignments remain reviewable.",
+      "topicIDForQuestions": null,
+      "slugAudit": {
+        "status": "target_empty_no_existing_slug_conflict",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    }
+  ],
+  "existingV2Candidates": [],
+  "targetStateMode": "empty_intentionally_reset",
+  "sourceFingerprint": "82be42445cde97283ee103903af44941e0f00779f3cc0eb4668d9a52db49434a",
+  "targetDataBackupStatus": "not_required_intentionally_reset"
+}

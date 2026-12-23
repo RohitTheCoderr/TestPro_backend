@@ -1,0 +1,1005 @@
+{
+  "generatedFrom": [
+    "migration/reports/legacy-audit.json",
+    "migration/reports/proposed-mapping.json"
+  ],
+  "generatedAt": "2026-12-23T10:22:49.014Z",
+  "sourceDatabase": "TestProUpdate",
+  "targetDatabase": "testpro_v2_dev",
+  "databaseConnected": true,
+  "databaseWritesPerformed": false,
+  "approved": false,
+  "slugCollisionAudit": {
+    "uniquenessScopes": {
+      "category": "global",
+      "exam": "proposed parent category",
+      "subject": "global",
+      "topic": "canonical subject",
+      "test": "conservative global proposal check"
+    },
+    "totalProposedSlugCollisions": 0,
+    "internalCollisions": [],
+    "existingTargetSlugCollisionCount": 0,
+    "existingTargetSlugCollisions": []
+  },
+  "excludedData": [
+    "legacy users",
+    "attempts",
+    "result history",
+    "OTP records"
+  ],
+  "blockers": [
+    {
+      "blockerKey": "broken-exam-reference:699434ab7fd5c8566d74fe55",
+      "type": "broken_exam_reference",
+      "severity": "blocking",
+      "legacyTestID": "699434ab7fd5c8566d74fe55",
+      "brokenLegacyExamID": "69942f151b4a6b26c8769159",
+      "requiredResolution": "Identify the correct legacy exam context from source records; do not infer from a nearby ID or title."
+    },
+    {
+      "blockerKey": "broken-exam-reference:6994348c7fd5c8566d74fe26",
+      "type": "broken_exam_reference",
+      "severity": "blocking",
+      "legacyTestID": "6994348c7fd5c8566d74fe26",
+      "brokenLegacyExamID": "69942f151b4a6b26c8769159",
+      "requiredResolution": "Identify the correct legacy exam context from source records; do not infer from a nearby ID or title."
+    },
+    {
+      "blockerKey": "invalid-answer-indexes",
+      "type": "invalid_answer_indexes",
+      "severity": "blocking",
+      "count": 5,
+      "affected": [
+        {
+          "legacyTestID": "6a04b86b973ef3da8c09be07",
+          "legacyTestTitle": "Test 1",
+          "legacyEmbeddedSubjectID": "6a04b86b973ef3da8c09be22",
+          "legacyEmbeddedSubjectName": "General Awareness",
+          "issue": {
+            "questionID": "6a04b86b973ef3da8c09be33",
+            "answerIndex": 4,
+            "optionCount": 4,
+            "subjectIndex": 1,
+            "questionIndex": 16
+          }
+        },
+        {
+          "legacyTestID": "6a04b86b973ef3da8c09be07",
+          "legacyTestTitle": "Test 1",
+          "legacyEmbeddedSubjectID": "6a04b86b973ef3da8c09be22",
+          "legacyEmbeddedSubjectName": "General Awareness",
+          "issue": {
+            "questionID": "6a04b86b973ef3da8c09be3b",
+            "answerIndex": 4,
+            "optionCount": 4,
+            "subjectIndex": 1,
+            "questionIndex": 24
+          }
+        },
+        {
+          "legacyTestID": "6a04b86b973ef3da8c09be07",
+          "legacyTestTitle": "Test 1",
+          "legacyEmbeddedSubjectID": "6a04b86b973ef3da8c09be3c",
+          "legacyEmbeddedSubjectName": "General Intelligence and Reasoning",
+          "issue": {
+            "questionID": "6a04b86b973ef3da8c09be47",
+            "answerIndex": 4,
+            "optionCount": 4,
+            "subjectIndex": 2,
+            "questionIndex": 10
+          }
+        },
+        {
+          "legacyTestID": "6a04b86b973ef3da8c09be07",
+          "legacyTestTitle": "Test 1",
+          "legacyEmbeddedSubjectID": "6a04b86b973ef3da8c09be3c",
+          "legacyEmbeddedSubjectName": "General Intelligence and Reasoning",
+          "issue": {
+            "questionID": "6a04b86b973ef3da8c09be49",
+            "answerIndex": 4,
+            "optionCount": 4,
+            "subjectIndex": 2,
+            "questionIndex": 12
+          }
+        },
+        {
+          "legacyTestID": "6a04b86b973ef3da8c09be07",
+          "legacyTestTitle": "Test 1",
+          "legacyEmbeddedSubjectID": "6a04b86b973ef3da8c09be3c",
+          "legacyEmbeddedSubjectName": "General Intelligence and Reasoning",
+          "issue": {
+            "questionID": "6a04b86b973ef3da8c09be4e",
+            "answerIndex": 4,
+            "optionCount": 4,
+            "subjectIndex": 2,
+            "questionIndex": 17
+          }
+        }
+      ],
+      "requiredResolution": "Review source answer indexes against the original options; do not guess or repair answers."
+    },
+    {
+      "blockerKey": "paid-tests-zero-price",
+      "type": "paid_test_with_zero_price",
+      "severity": "blocking",
+      "count": 6,
+      "affected": [
+        {
+          "legacyTestID": "6a04b9b0973ef3da8c09be73",
+          "title": "Test 2",
+          "legacyTestType": "mock",
+          "legacyPrice": 0
+        },
+        {
+          "legacyTestID": "6ac359d2110fd0190f2275c0",
+          "title": "Percentage Test",
+          "legacyTestType": "practice",
+          "legacyPrice": 0
+        },
+        {
+          "legacyTestID": "6ac35bd1110fd0190f2276e9",
+          "title": "Number/Alphabet Series",
+          "legacyTestType": "practice",
+          "legacyPrice": 0
+        },
+        {
+          "legacyTestID": "6ac36453110fd0190f228205",
+          "title": "OS - Processes",
+          "legacyTestType": "practice",
+          "legacyPrice": 0
+        },
+        {
+          "legacyTestID": "6ac368b3110fd0190f228550",
+          "title": "OS - Memory Management set 2",
+          "legacyTestType": "practice",
+          "legacyPrice": 0
+        },
+        {
+          "legacyTestID": "6ac8da853dd47cd1194fb0db",
+          "title": "asdfghjk",
+          "legacyTestType": "previous year",
+          "legacyPrice": 0
+        }
+      ],
+      "requiredResolution": "Verify intended access type and price units; do not invent pricing."
+    },
+    {
+      "blockerKey": "missing-pyq-metadata",
+      "type": "missing_pyq_year_and_metadata",
+      "severity": "blocking",
+      "count": 1,
+      "affected": [
+        {
+          "legacyTestID": "6ac8da853dd47cd1194fb0db",
+          "title": "asdfghjk",
+          "examID": "6ac1093eae31d3050a4c1dbb",
+          "availableFields": []
+        }
+      ],
+      "requiredResolution": "Obtain authoritative year and paper metadata before creating V2 pyqDetails."
+    },
+    {
+      "blockerKey": "question-language-review",
+      "type": "ambiguous_question_language",
+      "severity": "blocking",
+      "affectedQuestionCount": 2948,
+      "affectedSubjectGroupCount": 107,
+      "affectedGroups": [
+        {
+          "legacyTestID": "699434247fd5c8566d74fdf7",
+          "legacyEmbeddedSubjectID": "699434247fd5c8566d74fdf8",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "699434247fd5c8566d74fdf7",
+          "legacyEmbeddedSubjectID": "699434247fd5c8566d74fe03",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "699434247fd5c8566d74fdf7",
+          "legacyEmbeddedSubjectID": "699434247fd5c8566d74fe0e",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "699434247fd5c8566d74fdf7",
+          "legacyEmbeddedSubjectID": "699434247fd5c8566d74fe19",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6a04b86b973ef3da8c09be07",
+          "legacyEmbeddedSubjectID": "6a04b86b973ef3da8c09be08",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04b86b973ef3da8c09be07",
+          "legacyEmbeddedSubjectID": "6a04b86b973ef3da8c09be22",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04b86b973ef3da8c09be07",
+          "legacyEmbeddedSubjectID": "6a04b86b973ef3da8c09be3c",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04b86b973ef3da8c09be07",
+          "legacyEmbeddedSubjectID": "6a04b86b973ef3da8c09be56",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "699434c47fd5c8566d74fe84",
+          "legacyEmbeddedSubjectID": "699434c47fd5c8566d74fe85",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "699434c47fd5c8566d74fe84",
+          "legacyEmbeddedSubjectID": "699434c47fd5c8566d74fe90",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "699434c47fd5c8566d74fe84",
+          "legacyEmbeddedSubjectID": "699434c47fd5c8566d74fe9b",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "699434c47fd5c8566d74fe84",
+          "legacyEmbeddedSubjectID": "699434c47fd5c8566d74fea6",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6a04b370973ef3da8c09bcc4",
+          "legacyEmbeddedSubjectID": "6a04b370973ef3da8c09bcc5",
+          "questionCount": 24
+        },
+        {
+          "legacyTestID": "6a04b370973ef3da8c09bcc4",
+          "legacyEmbeddedSubjectID": "6a04b370973ef3da8c09bcde",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04b370973ef3da8c09bcc4",
+          "legacyEmbeddedSubjectID": "6a04b370973ef3da8c09bcf8",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04b370973ef3da8c09bcc4",
+          "legacyEmbeddedSubjectID": "6a04b370973ef3da8c09bd12",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04b9b0973ef3da8c09be73",
+          "legacyEmbeddedSubjectID": "6a04b9b0973ef3da8c09be74",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04b9b0973ef3da8c09be73",
+          "legacyEmbeddedSubjectID": "6a04b9b0973ef3da8c09be8e",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04b9b0973ef3da8c09be73",
+          "legacyEmbeddedSubjectID": "6a04b9b0973ef3da8c09bea8",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04b9b0973ef3da8c09be73",
+          "legacyEmbeddedSubjectID": "6a04b9b0973ef3da8c09bec2",
+          "questionCount": 25
+        },
+        {
+          "legacyTestID": "6a04e0bf5945a6cfede0c45d",
+          "legacyEmbeddedSubjectID": "6a04e0bf5945a6cfede0c45e",
+          "questionCount": 1
+        },
+        {
+          "legacyTestID": "6a04e0bf5945a6cfede0c45d",
+          "legacyEmbeddedSubjectID": "6a04e0bf5945a6cfede0c460",
+          "questionCount": 1
+        },
+        {
+          "legacyTestID": "6a04e0bf5945a6cfede0c45d",
+          "legacyEmbeddedSubjectID": "6a04e0bf5945a6cfede0c462",
+          "questionCount": 1
+        },
+        {
+          "legacyTestID": "6a04e0bf5945a6cfede0c45d",
+          "legacyEmbeddedSubjectID": "6a04e0bf5945a6cfede0c464",
+          "questionCount": 1
+        },
+        {
+          "legacyTestID": "699434ab7fd5c8566d74fe55",
+          "legacyEmbeddedSubjectID": "699434ab7fd5c8566d74fe56",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "699434ab7fd5c8566d74fe55",
+          "legacyEmbeddedSubjectID": "699434ab7fd5c8566d74fe61",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "699434ab7fd5c8566d74fe55",
+          "legacyEmbeddedSubjectID": "699434ab7fd5c8566d74fe6c",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "699434ab7fd5c8566d74fe55",
+          "legacyEmbeddedSubjectID": "699434ab7fd5c8566d74fe77",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6994348c7fd5c8566d74fe26",
+          "legacyEmbeddedSubjectID": "6994348c7fd5c8566d74fe27",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6994348c7fd5c8566d74fe26",
+          "legacyEmbeddedSubjectID": "6994348c7fd5c8566d74fe32",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6994348c7fd5c8566d74fe26",
+          "legacyEmbeddedSubjectID": "6994348c7fd5c8566d74fe3d",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6994348c7fd5c8566d74fe26",
+          "legacyEmbeddedSubjectID": "6994348c7fd5c8566d74fe48",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6ac10fe1d9d024918c765d26",
+          "legacyEmbeddedSubjectID": "6ac10fe1d9d024918c765d27",
+          "questionCount": 41
+        },
+        {
+          "legacyTestID": "6ac10fe1d9d024918c765d26",
+          "legacyEmbeddedSubjectID": "6ac11bb86024755578577a92",
+          "questionCount": 48
+        },
+        {
+          "legacyTestID": "6ac135732c72cc8d4478b312",
+          "legacyEmbeddedSubjectID": "6ac135732c72cc8d4478b313",
+          "questionCount": 200
+        },
+        {
+          "legacyTestID": "6ac139b82c72cc8d4478b7e5",
+          "legacyEmbeddedSubjectID": "6ac139b82c72cc8d4478b7e6",
+          "questionCount": 127
+        },
+        {
+          "legacyTestID": "6ac139b82c72cc8d4478b7e5",
+          "legacyEmbeddedSubjectID": "6ac139b82c72cc8d4478b866",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac139b82c72cc8d4478b7e5",
+          "legacyEmbeddedSubjectID": "6ac139b82c72cc8d4478b886",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac139b82c72cc8d4478b7e5",
+          "legacyEmbeddedSubjectID": "6ac139b82c72cc8d4478b88c",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac139b82c72cc8d4478b7e5",
+          "legacyEmbeddedSubjectID": "6ac139b82c72cc8d4478b892",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac139b82c72cc8d4478b7e5",
+          "legacyEmbeddedSubjectID": "6ac139b82c72cc8d4478b898",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13a6b2c72cc8d4478b980",
+          "legacyEmbeddedSubjectID": "6ac13a6b2c72cc8d4478b981",
+          "questionCount": 141
+        },
+        {
+          "legacyTestID": "6ac13a6b2c72cc8d4478b980",
+          "legacyEmbeddedSubjectID": "6ac13a6b2c72cc8d4478ba0f",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac13a6b2c72cc8d4478b980",
+          "legacyEmbeddedSubjectID": "6ac13a6b2c72cc8d4478ba2f",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13a6b2c72cc8d4478b980",
+          "legacyEmbeddedSubjectID": "6ac13a6b2c72cc8d4478ba35",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13a6b2c72cc8d4478b980",
+          "legacyEmbeddedSubjectID": "6ac13a6b2c72cc8d4478ba3b",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13a6b2c72cc8d4478b980",
+          "legacyEmbeddedSubjectID": "6ac13a6b2c72cc8d4478ba41",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13b702c72cc8d4478bc26",
+          "legacyEmbeddedSubjectID": "6ac13b702c72cc8d4478bc27",
+          "questionCount": 142
+        },
+        {
+          "legacyTestID": "6ac13b702c72cc8d4478bc26",
+          "legacyEmbeddedSubjectID": "6ac13b702c72cc8d4478bcb6",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac13b702c72cc8d4478bc26",
+          "legacyEmbeddedSubjectID": "6ac13b702c72cc8d4478bcd6",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13b702c72cc8d4478bc26",
+          "legacyEmbeddedSubjectID": "6ac13b702c72cc8d4478bcdc",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13b702c72cc8d4478bc26",
+          "legacyEmbeddedSubjectID": "6ac13b702c72cc8d4478bce2",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13b702c72cc8d4478bc26",
+          "legacyEmbeddedSubjectID": "6ac13b702c72cc8d4478bce8",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13d062c72cc8d4478bece",
+          "legacyEmbeddedSubjectID": "6ac13d062c72cc8d4478becf",
+          "questionCount": 128
+        },
+        {
+          "legacyTestID": "6ac13d062c72cc8d4478bece",
+          "legacyEmbeddedSubjectID": "6ac13d062c72cc8d4478bf50",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac13d062c72cc8d4478bece",
+          "legacyEmbeddedSubjectID": "6ac13d062c72cc8d4478bf6f",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13d062c72cc8d4478bece",
+          "legacyEmbeddedSubjectID": "6ac13d062c72cc8d4478bf75",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13d062c72cc8d4478bece",
+          "legacyEmbeddedSubjectID": "6ac13d062c72cc8d4478bf7b",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac13d062c72cc8d4478bece",
+          "legacyEmbeddedSubjectID": "6ac13d062c72cc8d4478bf81",
+          "questionCount": 5
+        },
+        {
+          "legacyTestID": "6ac1dc1dc3e8ab50bb3f4cbc",
+          "legacyEmbeddedSubjectID": "699434247fd5c8566d74fdf8",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6ac1dc1dc3e8ab50bb3f4cbc",
+          "legacyEmbeddedSubjectID": "699434247fd5c8566d74fe03",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6ac1dc1dc3e8ab50bb3f4cbc",
+          "legacyEmbeddedSubjectID": "699434247fd5c8566d74fe0e",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6ac1dc1dc3e8ab50bb3f4cbc",
+          "legacyEmbeddedSubjectID": "699434247fd5c8566d74fe19",
+          "questionCount": 10
+        },
+        {
+          "legacyTestID": "6ac1e51fa62cb4e1327f7083",
+          "legacyEmbeddedSubjectID": "6ac1e51fa62cb4e1327f7084",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac1e5b5a62cb4e1327f713e",
+          "legacyEmbeddedSubjectID": "6ac1e5b5a62cb4e1327f713f",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1e638a62cb4e1327f71d9",
+          "legacyEmbeddedSubjectID": "6ac1e638a62cb4e1327f71da",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1e6bfa62cb4e1327f7274",
+          "legacyEmbeddedSubjectID": "6ac1e6bfa62cb4e1327f7275",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1e74da62cb4e1327f7491",
+          "legacyEmbeddedSubjectID": "6ac1e74da62cb4e1327f7492",
+          "questionCount": 32
+        },
+        {
+          "legacyTestID": "6ac1e7a2a62cb4e1327f752d",
+          "legacyEmbeddedSubjectID": "6ac1e7a2a62cb4e1327f752e",
+          "questionCount": 32
+        },
+        {
+          "legacyTestID": "6ac1e82ea62cb4e1327f75c9",
+          "legacyEmbeddedSubjectID": "6ac1e82ea62cb4e1327f75ca",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1e86da62cb4e1327f7664",
+          "legacyEmbeddedSubjectID": "6ac1e86da62cb4e1327f7665",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1e8c8a62cb4e1327f76ff",
+          "legacyEmbeddedSubjectID": "6ac1e8c8a62cb4e1327f7700",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1e901a62cb4e1327f779a",
+          "legacyEmbeddedSubjectID": "6ac1e901a62cb4e1327f779b",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1e96da62cb4e1327f7835",
+          "legacyEmbeddedSubjectID": "6ac1e96da62cb4e1327f7836",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1e9daa62cb4e1327f78d0",
+          "legacyEmbeddedSubjectID": "6ac1e9daa62cb4e1327f78d1",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1eb44a62cb4e1327f7bd0",
+          "legacyEmbeddedSubjectID": "6ac1eb44a62cb4e1327f7bd1",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1ebcda62cb4e1327f7c6b",
+          "legacyEmbeddedSubjectID": "6ac1ebcda62cb4e1327f7c6c",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1ec09a62cb4e1327f7d06",
+          "legacyEmbeddedSubjectID": "6ac1ec09a62cb4e1327f7d07",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1ec4aa62cb4e1327f7da1",
+          "legacyEmbeddedSubjectID": "6ac1ec4aa62cb4e1327f7da2",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac1eca0a62cb4e1327f7e3b",
+          "legacyEmbeddedSubjectID": "6ac1eca0a62cb4e1327f7e3c",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac1ecf4a62cb4e1327f7ed6",
+          "legacyEmbeddedSubjectID": "6ac1ecf4a62cb4e1327f7ed7",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac359d2110fd0190f2275c0",
+          "legacyEmbeddedSubjectID": "6ac359d2110fd0190f2275c1",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac35bd1110fd0190f2276e9",
+          "legacyEmbeddedSubjectID": "6ac35bd1110fd0190f2276ea",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac36453110fd0190f228205",
+          "legacyEmbeddedSubjectID": "6ac36453110fd0190f228206",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac364f0110fd0190f228257",
+          "legacyEmbeddedSubjectID": "6ac364f0110fd0190f228258",
+          "questionCount": 33
+        },
+        {
+          "legacyTestID": "6ac3657a110fd0190f2282b0",
+          "legacyEmbeddedSubjectID": "6ac3657a110fd0190f2282b1",
+          "questionCount": 33
+        },
+        {
+          "legacyTestID": "6ac3664d110fd0190f22832a",
+          "legacyEmbeddedSubjectID": "6ac3664d110fd0190f22832b",
+          "questionCount": 33
+        },
+        {
+          "legacyTestID": "6ac367a3110fd0190f22842e",
+          "legacyEmbeddedSubjectID": "6ac367a3110fd0190f22842f",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac3680d110fd0190f2284a6",
+          "legacyEmbeddedSubjectID": "6ac3680d110fd0190f2284a7",
+          "questionCount": 32
+        },
+        {
+          "legacyTestID": "6ac36865110fd0190f2284f9",
+          "legacyEmbeddedSubjectID": "6ac36865110fd0190f2284fa",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac368b3110fd0190f228550",
+          "legacyEmbeddedSubjectID": "6ac368b3110fd0190f228551",
+          "questionCount": 32
+        },
+        {
+          "legacyTestID": "6ac3693f110fd0190f2285a3",
+          "legacyEmbeddedSubjectID": "6ac3693f110fd0190f2285a4",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac36b15110fd0190f22865d",
+          "legacyEmbeddedSubjectID": "6ac36b15110fd0190f22865e",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac36c9d110fd0190f228a16",
+          "legacyEmbeddedSubjectID": "6ac36c9d110fd0190f228a17",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac36ce7110fd0190f228bd0",
+          "legacyEmbeddedSubjectID": "6ac36ce7110fd0190f228bd1",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac36d51110fd0190f228c21",
+          "legacyEmbeddedSubjectID": "6ac36d51110fd0190f228c22",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac36d9c110fd0190f228c73",
+          "legacyEmbeddedSubjectID": "6ac36d9c110fd0190f228c74",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac36f4f110fd0190f228cef",
+          "legacyEmbeddedSubjectID": "6ac36f4f110fd0190f228cf0",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac36fc3110fd0190f228d66",
+          "legacyEmbeddedSubjectID": "6ac36fc3110fd0190f228d67",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6ac8da853dd47cd1194fb0db",
+          "legacyEmbeddedSubjectID": "6ac8da853dd47cd1194fb0dc",
+          "questionCount": 8
+        },
+        {
+          "legacyTestID": "6ac8da853dd47cd1194fb0db",
+          "legacyEmbeddedSubjectID": "6ac8da853dd47cd1194fb0e5",
+          "questionCount": 21
+        },
+        {
+          "legacyTestID": "6ac8da853dd47cd1194fb0db",
+          "legacyEmbeddedSubjectID": "6ac8da853dd47cd1194fb0fb",
+          "questionCount": 31
+        },
+        {
+          "legacyTestID": "6ac8da853dd47cd1194fb0db",
+          "legacyEmbeddedSubjectID": "6ac8da853dd47cd1194fb11b",
+          "questionCount": 66
+        },
+        {
+          "legacyTestID": "6b218a08f24e4d4c91e17f7f",
+          "legacyEmbeddedSubjectID": "6b218a08f24e4d4c91e17f80",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6b2234141f5c15315eaf1834",
+          "legacyEmbeddedSubjectID": "6b2234141f5c15315eaf1835",
+          "questionCount": 30
+        },
+        {
+          "legacyTestID": "6b23b0ace2515cea05321c55",
+          "legacyEmbeddedSubjectID": "6b23b0ace2515cea05321c56",
+          "questionCount": 56
+        },
+        {
+          "legacyTestID": "6b23b141e2515cea05321ca1",
+          "legacyEmbeddedSubjectID": "6b23b141e2515cea05321ca2",
+          "questionCount": 56
+        }
+      ],
+      "requiredResolution": "M1 script signals are heuristics, not language labels. Verify language and option equivalence; do not fabricate translations."
+    },
+    {
+      "blockerKey": "mixed-practice-topics",
+      "type": "mixed_or_unverified_practice_topic",
+      "severity": "review",
+      "count": 8,
+      "affected": [
+        {
+          "legacyTestID": "6ac1ebcda62cb4e1327f7c6b",
+          "legacyTestTitle": "DS- Mixed set 1",
+          "legacyEmbeddedSubjectID": "6ac1ebcda62cb4e1327f7c6c",
+          "legacyEmbeddedSubjectName": "Data Structures - Mixed",
+          "questionCount": 31,
+          "topicID": null
+        },
+        {
+          "legacyTestID": "6ac1ec09a62cb4e1327f7d06",
+          "legacyTestTitle": "DS- Mixed set 2",
+          "legacyEmbeddedSubjectID": "6ac1ec09a62cb4e1327f7d07",
+          "legacyEmbeddedSubjectName": "Data Structures - Mixed Set 2",
+          "questionCount": 31,
+          "topicID": null
+        },
+        {
+          "legacyTestID": "6ac1ec4aa62cb4e1327f7da1",
+          "legacyTestTitle": "DS - Mixed set 3",
+          "legacyEmbeddedSubjectID": "6ac1ec4aa62cb4e1327f7da2",
+          "legacyEmbeddedSubjectName": "Data Structures - Mixed Set 3",
+          "questionCount": 30,
+          "topicID": null
+        },
+        {
+          "legacyTestID": "6ac1eca0a62cb4e1327f7e3b",
+          "legacyTestTitle": "DS- Mixed set 4 (Advance)",
+          "legacyEmbeddedSubjectID": "6ac1eca0a62cb4e1327f7e3c",
+          "legacyEmbeddedSubjectName": "Data Structures - Mixed",
+          "questionCount": 31,
+          "topicID": null
+        },
+        {
+          "legacyTestID": "6ac1ecf4a62cb4e1327f7ed6",
+          "legacyTestTitle": "DS- Mixed set 5 (Advance)",
+          "legacyEmbeddedSubjectID": "6ac1ecf4a62cb4e1327f7ed7",
+          "legacyEmbeddedSubjectName": "Data Structures - Mixed Set 5 Advanced",
+          "questionCount": 31,
+          "topicID": null
+        },
+        {
+          "legacyTestID": "6ac36f4f110fd0190f228cef",
+          "legacyTestTitle": "OS - Mixed set 1",
+          "legacyEmbeddedSubjectID": "6ac36f4f110fd0190f228cf0",
+          "legacyEmbeddedSubjectName": "Operating System - Mixed Set 1",
+          "questionCount": 30,
+          "topicID": null
+        },
+        {
+          "legacyTestID": "6ac36fc3110fd0190f228d66",
+          "legacyTestTitle": "OS - Mixed set 2",
+          "legacyEmbeddedSubjectID": "6ac36fc3110fd0190f228d67",
+          "legacyEmbeddedSubjectName": "Operating System - Mixed Set 2 Advanced",
+          "questionCount": 30,
+          "topicID": null
+        },
+        {
+          "legacyTestID": "6b23b141e2515cea05321ca1",
+          "legacyTestTitle": "महात्मा गांधी एवं भारतीय राष्ट्रीय आंदोलन (Hindi)",
+          "legacyEmbeddedSubjectID": "6b23b141e2515cea05321ca2",
+          "legacyEmbeddedSubjectName": "आधुनिक भारतीय इतिहास",
+          "questionCount": 56,
+          "topicID": null
+        }
+      ],
+      "requiredResolution": "Leave topicID null unless individual questions have reliable topic evidence."
+    },
+    {
+      "blockerKey": "history-language-tests-not-merged",
+      "type": "bilingual_test_equivalence_unverified",
+      "severity": "blocking",
+      "affectedTests": [
+        {
+          "legacyTestID": "6b23b0ace2515cea05321c55",
+          "title": "Mahatma Gandhi & Indian National Movement (English)",
+          "subjectGroupIDs": [
+            "6b23b0ace2515cea05321c56"
+          ]
+        },
+        {
+          "legacyTestID": "6b23b141e2515cea05321ca1",
+          "title": "महात्मा गांधी एवं भारतीय राष्ट्रीय आंदोलन (Hindi)",
+          "subjectGroupIDs": [
+            "6b23b141e2515cea05321ca2"
+          ]
+        }
+      ],
+      "requiredResolution": "Keep English and Hindi History tests separate until question and option equivalence is verified."
+    },
+    {
+      "blockerKey": "legacy-slug-normalization",
+      "type": "invalid_legacy_slugs",
+      "severity": "review",
+      "count": 15,
+      "affected": [
+        {
+          "entity": "category",
+          "id": "69942f501b4a6b26c876915d",
+          "slug": "indian railway"
+        },
+        {
+          "entity": "category",
+          "id": "69b8f471fa18916f81bf9757",
+          "slug": "state exams"
+        },
+        {
+          "entity": "category",
+          "id": "69b8f55ffa18916f81bf9769",
+          "slug": "entrance exams"
+        },
+        {
+          "entity": "category",
+          "id": "69b8f54efa18916f81bf9760",
+          "slug": "civil services"
+        },
+        {
+          "entity": "category",
+          "id": "69982d1d38e76b942cc54381",
+          "slug": "test is  test"
+        },
+        {
+          "entity": "category",
+          "id": "6ac107daae31d3050a4c1da6",
+          "slug": "bpsc school teacher tre 4.0"
+        },
+        {
+          "entity": "category",
+          "id": "6ac1dd68c3e8ab50bb3f4d64",
+          "slug": "computer science"
+        },
+        {
+          "entity": "category",
+          "id": "6ac356e3110fd0190f227521",
+          "slug": "aptitude test"
+        },
+        {
+          "entity": "exam",
+          "id": "69b8f960fa18916f81bf97a7",
+          "slug": "(csbc)"
+        },
+        {
+          "entity": "exam",
+          "id": "6ac1093eae31d3050a4c1dbb",
+          "slug": "(bpsc) tre 4.0"
+        },
+        {
+          "entity": "exam",
+          "id": "6ac1395b2c72cc8d4478b7b5",
+          "slug": "bihar stet"
+        },
+        {
+          "entity": "exam",
+          "id": "6ac1e332a62cb4e1327f6f81",
+          "slug": "data structures"
+        },
+        {
+          "entity": "exam",
+          "id": "6ac35796110fd0190f227530",
+          "slug": "quantitative aptitude"
+        },
+        {
+          "entity": "exam",
+          "id": "6ac35b73110fd0190f227688",
+          "slug": "l reasoning"
+        },
+        {
+          "entity": "exam",
+          "id": "6ac363ff110fd0190f2281d4",
+          "slug": "operating system"
+        }
+      ],
+      "requiredResolution": "Review deterministic proposed slugs and any identity collisions before approval."
+    },
+    {
+      "blockerKey": "category-identity-review",
+      "type": "unverified_category_identity",
+      "severity": "review",
+      "affected": [
+        {
+          "sourceID": "69942f501b4a6b26c876915d",
+          "sourceName": "INDIAN RAILWAY",
+          "proposedTargetID": "6b26b26edfc568b19be0d166",
+          "proposedCanonicalSlug": "railway",
+          "sourceTestCount": 1
+        },
+        {
+          "sourceID": "69b8f55ffa18916f81bf9769",
+          "sourceName": "Entrance Exams",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "entrance-exams",
+          "sourceTestCount": 0
+        },
+        {
+          "sourceID": "699be2609795e02c106d3efb",
+          "sourceName": "Rohit",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "rohit",
+          "sourceTestCount": 0
+        },
+        {
+          "sourceID": "69b8f45afa18916f81bf974e",
+          "sourceName": "UPSC",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "upsc",
+          "sourceTestCount": 0
+        },
+        {
+          "sourceID": "69b8f54efa18916f81bf9760",
+          "sourceName": "Civil Services",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "civil-services",
+          "sourceTestCount": 0
+        },
+        {
+          "sourceID": "69982d1d38e76b942cc54381",
+          "sourceName": "TEST IS  TEST",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "test-is-test",
+          "sourceTestCount": 0
+        },
+        {
+          "sourceID": "69942f761b4a6b26c8769162",
+          "sourceName": "BANKING",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "banking",
+          "sourceTestCount": 0
+        },
+        {
+          "sourceID": "6ac107daae31d3050a4c1da6",
+          "sourceName": "BPSC School Teacher TRE 4.0",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "bpsc-school-teacher-tre-4-0",
+          "sourceTestCount": 0
+        },
+        {
+          "sourceID": "6ac1dd68c3e8ab50bb3f4d64",
+          "sourceName": "Computer Science",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "computer-science",
+          "sourceTestCount": 36
+        },
+        {
+          "sourceID": "6ac356e3110fd0190f227521",
+          "sourceName": "Aptitude Test",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "aptitude-test",
+          "sourceTestCount": 2
+        },
+        {
+          "sourceID": "6b23af39e2515cea05321c15",
+          "sourceName": "History",
+          "proposedTargetID": null,
+          "proposedCanonicalSlug": "history",
+          "sourceTestCount": 2
+        }
+      ],
+      "requiredResolution": "Review practice-container and questionable legacy categories; do not create government categories from practice labels."
+    }
+  ],
+  "summary": {
+    "blocking": 7,
+    "review": 3,
+    "brokenExamReferences": 2,
+    "invalidAnswerIndexes": 5,
+    "paidTestsWithZeroPrice": 6,
+    "pyqTestsMissingMetadata": 1,
+    "ambiguousLanguageGroups": 107,
+    "mixedOrUnverifiedPracticeGroups": 8
+  },
+  "targetStateMode": "empty_intentionally_reset",
+  "sourceFingerprint": "82be42445cde97283ee103903af44941e0f00779f3cc0eb4668d9a52db49434a",
+  "targetDataBackupStatus": "not_required_intentionally_reset"
+}

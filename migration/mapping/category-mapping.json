@@ -1,0 +1,298 @@
+{
+  "generatedFrom": [
+    "migration/reports/legacy-audit.json",
+    "migration/reports/proposed-mapping.json"
+  ],
+  "generatedAt": "2026-12-23T08:25:22.730Z",
+  "sourceDatabase": "TestProUpdate",
+  "targetDatabase": "testpro_v2_dev",
+  "databaseConnected": false,
+  "databaseWritesPerformed": false,
+  "approved": false,
+  "slugCollisionAudit": {
+    "uniquenessScopes": {
+      "category": "global",
+      "exam": "proposed parent category",
+      "subject": "global",
+      "topic": "canonical subject",
+      "test": "conservative global proposal check"
+    },
+    "totalProposedSlugCollisions": 0,
+    "internalCollisions": [],
+    "existingTargetSlugCollisionCount": 0,
+    "existingTargetSlugCollisions": []
+  },
+  "mappings": [
+    {
+      "mappingKey": "category:69942f501b4a6b26c876915d",
+      "sourceID": "69942f501b4a6b26c876915d",
+      "sourceName": "INDIAN RAILWAY",
+      "sourceSlug": "indian railway",
+      "sourceExamCount": 1,
+      "sourceTestCount": 1,
+      "proposedTargetID": "6b26b26edfc568b19be0d166",
+      "proposedCanonicalName": "Railway",
+      "proposedCanonicalSlug": "railway",
+      "action": "manual_review",
+      "mappingReason": "Potential equivalent of existing V2 Railway; identity is not exact, so do not merge or create until reviewed.",
+      "slugAudit": {
+        "status": "existing_candidate_identity",
+        "conflicts": [
+          {
+            "id": "6b26b26edfc568b19be0d166",
+            "name": "Railway",
+            "slug": "railway"
+          }
+        ]
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:69b8f471fa18916f81bf9757",
+      "sourceID": "69b8f471fa18916f81bf9757",
+      "sourceName": "State Exams",
+      "sourceSlug": "state exams",
+      "sourceExamCount": 4,
+      "sourceTestCount": 7,
+      "proposedTargetID": null,
+      "proposedCanonicalName": "State Exams",
+      "proposedCanonicalSlug": "state-exams",
+      "action": "create",
+      "mappingReason": "Government-exam context for BPSC TRE and Bihar STET uses this legacy container; propose a new category, without assigning an ID.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:69b8f55ffa18916f81bf9769",
+      "sourceID": "69b8f55ffa18916f81bf9769",
+      "sourceName": "Entrance Exams",
+      "sourceSlug": "entrance exams",
+      "sourceExamCount": 0,
+      "sourceTestCount": 0,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "entrance-exams",
+      "action": "manual_review",
+      "mappingReason": "Category identity and intended V2 role are not established by the audit; review before creating or reusing.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:699be2609795e02c106d3efb",
+      "sourceID": "699be2609795e02c106d3efb",
+      "sourceName": "Rohit",
+      "sourceSlug": "rohit",
+      "sourceExamCount": 0,
+      "sourceTestCount": 0,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "rohit",
+      "action": "manual_review",
+      "mappingReason": "Category identity and intended V2 role are not established by the audit; review before creating or reusing.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:69b8f45afa18916f81bf974e",
+      "sourceID": "69b8f45afa18916f81bf974e",
+      "sourceName": "UPSC",
+      "sourceSlug": "upsc",
+      "sourceExamCount": 0,
+      "sourceTestCount": 0,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "upsc",
+      "action": "manual_review",
+      "mappingReason": "Category identity and intended V2 role are not established by the audit; review before creating or reusing.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:69942e1e1b4a6b26c8769148",
+      "sourceID": "69942e1e1b4a6b26c8769148",
+      "sourceName": "SSC",
+      "sourceSlug": "ssc",
+      "sourceExamCount": 3,
+      "sourceTestCount": 6,
+      "proposedTargetID": "6b26b10e64dd5196f6d22353",
+      "proposedCanonicalName": "SSC",
+      "proposedCanonicalSlug": "ssc",
+      "action": "reuse",
+      "mappingReason": "Name and normalized slug match the existing V2 SSC category; verify identity, then reuse without altering the existing record.",
+      "slugAudit": {
+        "status": "existing_candidate_identity",
+        "conflicts": [
+          {
+            "id": "6b26b10e64dd5196f6d22353",
+            "name": "SSC",
+            "slug": "ssc"
+          }
+        ]
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:69b8f54efa18916f81bf9760",
+      "sourceID": "69b8f54efa18916f81bf9760",
+      "sourceName": "Civil Services",
+      "sourceSlug": "civil services",
+      "sourceExamCount": 0,
+      "sourceTestCount": 0,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "civil-services",
+      "action": "manual_review",
+      "mappingReason": "Category identity and intended V2 role are not established by the audit; review before creating or reusing.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:69982d1d38e76b942cc54381",
+      "sourceID": "69982d1d38e76b942cc54381",
+      "sourceName": "TEST IS  TEST",
+      "sourceSlug": "test is  test",
+      "sourceExamCount": 0,
+      "sourceTestCount": 0,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "test-is-test",
+      "action": "manual_review",
+      "mappingReason": "Category identity and intended V2 role are not established by the audit; review before creating or reusing.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:69942f761b4a6b26c8769162",
+      "sourceID": "69942f761b4a6b26c8769162",
+      "sourceName": "BANKING",
+      "sourceSlug": "banking",
+      "sourceExamCount": 0,
+      "sourceTestCount": 0,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "banking",
+      "action": "manual_review",
+      "mappingReason": "Category identity and intended V2 role are not established by the audit; review before creating or reusing.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:6ac107daae31d3050a4c1da6",
+      "sourceID": "6ac107daae31d3050a4c1da6",
+      "sourceName": "BPSC School Teacher TRE 4.0",
+      "sourceSlug": "bpsc school teacher tre 4.0",
+      "sourceExamCount": 0,
+      "sourceTestCount": 0,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "bpsc-school-teacher-tre-4-0",
+      "action": "manual_review",
+      "mappingReason": "Category identity and intended V2 role are not established by the audit; review before creating or reusing.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:6ac1dd68c3e8ab50bb3f4d64",
+      "sourceID": "6ac1dd68c3e8ab50bb3f4d64",
+      "sourceName": "Computer Science",
+      "sourceSlug": "computer science",
+      "sourceExamCount": 3,
+      "sourceTestCount": 36,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "computer-science",
+      "action": "manual_review",
+      "mappingReason": "Legacy category is used by tests but does not have a verified V2 identity; preserve provenance and review its role.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:6ac356e3110fd0190f227521",
+      "sourceID": "6ac356e3110fd0190f227521",
+      "sourceName": "Aptitude Test",
+      "sourceSlug": "aptitude test",
+      "sourceExamCount": 2,
+      "sourceTestCount": 2,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "aptitude-test",
+      "action": "manual_review",
+      "mappingReason": "Legacy category is used by tests but does not have a verified V2 identity; preserve provenance and review its role.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    },
+    {
+      "mappingKey": "category:6b23af39e2515cea05321c15",
+      "sourceID": "6b23af39e2515cea05321c15",
+      "sourceName": "History",
+      "sourceSlug": "history",
+      "sourceExamCount": 1,
+      "sourceTestCount": 2,
+      "proposedTargetID": null,
+      "proposedCanonicalName": null,
+      "proposedCanonicalSlug": "history",
+      "action": "manual_review",
+      "mappingReason": "Legacy category is used by tests but does not have a verified V2 identity; preserve provenance and review its role.",
+      "slugAudit": {
+        "status": "no_existing_slug_match",
+        "conflicts": []
+      },
+      "reviewRequired": true,
+      "approved": false
+    }
+  ],
+  "existingV2Candidates": [
+    {
+      "id": "6b26b10e64dd5196f6d22353",
+      "name": "SSC",
+      "slug": "ssc"
+    },
+    {
+      "id": "6b26b26edfc568b19be0d166",
+      "name": "Railway",
+      "slug": "railway"
+    }
+  ]
+}
